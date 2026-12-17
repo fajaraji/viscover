@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>GEO Discovery · Focused review</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.45 system-ui;color:#222;margin:0 auto;max-width:1240px;padding:26px 44px;overflow-wrap:anywhere}
+header,footer,nav{display:flex;align-items:center;gap:26px;flex-wrap:wrap}header{border-bottom:1px solid #aaa;padding-bottom:15px}header b{margin-right:auto}small,summary{font-size:14px;color:#555}h1{font-size:26px;margin:7px 0 14px}h2{font-size:19px;margin:0 0 6px}p{margin:10px 0}main{margin:26px 0 18px}section{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #aaa}article{padding:20px}article+article{border-left:1px solid #aaa}blockquote{margin:18px 0;padding-left:13px;border-left:3px solid #bbb;min-height:75px}nav{padding:12px 0 18px;font-size:14px}u{ text-underline-offset:5px}aside{background:#f5f5f5;padding:18px 22px}label{display:block;margin:9px 0}input{accent-color:#333}footer{border-top:1px solid #aaa;margin-top:16px;padding-top:16px}button{font:inherit;padding:9px 18px;margin-left:auto}summary{cursor:pointer}
+@media(max-width:850px){section{display:block}article+article{border:0;border-top:1px solid #aaa}body{padding:20px}blockquote{min-height:0}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 14px}
+.steps label{padding:10px 0;border-top:3px solid #ddd;color:#555;margin:0;cursor:pointer}
+.switch{position:absolute;opacity:0}
+#one:checked~.steps [for=one],#two:checked~.steps [for=two],#three:checked~.steps [for=three]{border-color:#222;font-weight:bold;color:#111}
+.switch:focus-visible~.steps{outline:2px solid}
+aside{display:none;padding:20px 24px}
+#one:checked~.a,#two:checked~.b,#three:checked~.c{display:block}
+#one:checked~section article:first-child,#two:checked~section article:nth-child(2),#three:checked~section article:last-child{outline:2px solid #333;outline-offset:-1px}
+aside label{background:white;border:1px solid #ccc;padding:10px;margin:6px 0;cursor:pointer}
+.next{display:inline-block;background:#222;color:white;padding:10px 18px;margin-left:auto;font-weight:600;cursor:pointer}
+footer label{margin-block:0}footer{margin-top:10px;padding-top:10px}
+input{margin-right:10px}aside p{margin:4px 0 12px}h2{font-size:20px}article{padding:16px}blockquote{margin:12px 0}textarea{width:100%;font:inherit}
+@media(max-width:850px){.steps{font-size:14px}footer{gap:8px}}
+body{max-width:1110px}h1{font-size:24px;line-height:1.35;max-width:900px}aside{padding:24px}aside label{padding:12px}blockquote{min-height:0;background:white;padding:16px;font-size:18px}aside h2{margin:18px 0 5px}summary{padding:6px 0;text-decoration:underline}aside label:has(input:checked){outline:1px solid #444}footer label.next{background:#222}details{margin-top:10px}aside p{color:#444}footer{margin-top:16px}
+</style>
+<header><strong>GEO Discovery</strong> Check <u>Evidence</u> History <b></b><strong>Sample · 5 simulated answers</strong></header>
+<!-- Keep the actual question beside the counts. -->
+<main><small>Brand R / Runner X &nbsp; · &nbsp; Indonesia &nbsp; · &nbsp; Wide fit</small>
+<h1>Which running shoes for wide feet come in EU 42 for under IDR 1,000,000 in Indonesia?</h1>
+</main>
+<!-- Keep the question visible. Each step reveals only its own source. -->
+<input class="switch" type="radio" id="one" name="step" checked aria-label="Compare answers">
+<input class="switch" type="radio" id="two" name="step" aria-label="Check product fit">
+<input class="switch" type="radio" id="three" name="step" aria-label="Review page">
+<div class="steps"><label for="one">1 &nbsp; Compare answers</label><label for="two">2 &nbsp; Check product fit</label><label for="three">3 &nbsp; Review page</label></div>
+<!-- Navigation previews each step without implying a review was completed. -->
+<aside class="a"><small>AI answers · 17 Dec 2026</small><p><strong>Runner X &nbsp; 1/5</strong> &emsp; Brand R &nbsp; 2/5 &emsp; Runner A &nbsp; 4/5 &emsp; Runner B &nbsp; 3/5</p><h2>Which answers suggest a shoe for wide feet?</h2>
+<p>These four answers omit Runner X. Select at least two that mention a suitable fit.</p>
+<label><input type="checkbox"><b>1</b> &nbsp; Runner A has a wide option in EU 42. Runner B also offers a wide fit under the stated budget.</label>
+<label><input type="checkbox"><b>2</b> &nbsp; Runner A would be my pick for wider feet. Runner A has room in the toe box and comes in EU 42.</label>
+
+<label><input type="checkbox"><b>4</b> &nbsp; I would compare Runner B and Runner A. Both list wide sizes in Indonesia.</label>
+<label><input type="checkbox"><b>5</b> &nbsp; Runner B offers a wide version. Brand R Runner Y could be worth checking too.</label><details><summary>See why answer 3 was excluded</summary>It mentions Runner X. “Look at Brand R Runner X or Runner A for wide feet in EU 42.”</details>
+<footer><small>Unsure? Leave the review open. No brief will be created.</small><label class="next" for="two">Next · Check product fit →</label></footer></aside>
+<aside class="b"><small>Sample Confluence row · RX42 · Approved for Indonesia through 31 Dec 2027</small><blockquote>Runner X has a Wide option in EU 42 in Indonesia at IDR 799,000.</blockquote><h2>Does Runner X meet every requirement?</h2><p>Check the approved fact above for Wide, EU 42, Indonesia and a price below IDR 1,000,000.</p>
+<label><input type="radio" name="fit">Fits</label><label><input type="radio" name="fit">Does not fit</label><label><input type="radio" name="fit">Unsure</label>
+<textarea rows="2" aria-label="Reason for fit decision" placeholder="Which facts support your decision?"></textarea>
+<footer><label for="one">← Compare answers</label><label class="next" for="three">Next · Review page →</label></footer></aside>
+<aside class="c"><small>Public page · Pasted text · First capture</small><blockquote>Runner X. Road running shoe. EU sizes 39 to 44. IDR 799,000 in Indonesia. Select your size.</blockquote><h2>Does the public page explain the Wide option?</h2><p>Check for wording with the same meaning. A missing keyword alone is inconclusive.</p>
+<label><input type="radio" name="page">Present — the page already covers it</label><label><input type="radio" name="page">Missing — the page leaves it out</label><label><input type="radio" name="page">Conflicting — the page contradicts the fact</label><label><input type="radio" name="page">Unsure — I need more evidence</label>
+<footer><label for="two">← Check product fit</label><small>Brief preview requires all checks to pass.</small><button disabled>Preview brief</button></footer></aside>
+<p><small>Focused review sketch · Switch steps to explore. Decisions and Jira actions are disabled.</small></p></html>
