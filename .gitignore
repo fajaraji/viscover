@@ -1,0 +1,3 @@
+# Local gstack installation; maintained as its own checkout.
+/vendor/gstack/
+*.[pP][dD][fF]
