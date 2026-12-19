@@ -1,10 +1,10 @@
 # GEO Discovery
 
-**Product Requirements Document v1.0** · Codegeist 2026 · Apps for Business Teams · 17 December 2026
+**Product Requirements Document v1.1** · Codegeist 2026 · Apps for Business Teams · 19 December 2026
 
 **Product goal** · Help marketers find product information missing from buyer-facing content, verify the evidence, and create one actionable Jira task for an editor.
 
-**Status** · Implementation plan for two builders. Local logic has been tested with simulated data. The Forge app, product integrations, and AI provider calls still need to be built and tested.
+**Status** · Approved competition scope after external review. Sample and Import are required. GD-12 and provider-only validation are deferred. Reference results are simulated. Integration and release evidence remains outstanding.
 
 ## Reading guide for the team and AI
 
@@ -59,7 +59,7 @@ Before asking a copywriter to work, a marketer needs to answer three questions. 
 | When they open the app | When they finish |
 | --- | --- |
 | They have one product and one buyer question. | They know how many answers mention the model, brand, and each competitor. |
-| They do not know what is worth fixing. | They can inspect the original answers, product facts, and page text side by side. |
+| They do not know what is worth fixing. | They inspect one source per step and keep the approved fact in view during page review. |
 | They need to involve another team. | They can hand off one specific proposal to Jira, request clarification, or close the check without creating work. |
 
 ### Codegeist track
@@ -120,7 +120,7 @@ The initial target is a team with several product models and knowledge spread ac
 | Priority | Capability | Agreed scope |
 | --- | --- | --- |
 | P0 | Jira page and profiles | One product, one market, one question, and one primary fact per check. Multiple profiles can be saved. |
-| P0 | Three ways to get answers | Editable sample, user import, and one live provider through the OpenAI Responses API with web search. |
+| P0 | Answer sources | Editable simulated sample and independent JSON or card import. |
 | P0 | Comparison | Count the model, brand, and up to five competitors. Show answers and sources. Keep each channel separate. |
 | P0 | Evidence | Read one specified Confluence page. Use a URL and public text pasted by the user. Provide sample data without Confluence. |
 | P0 | Decisions and work | Human review, pattern-based FAQ suggestion, preview, safe Jira creation, and manual recheck. |
@@ -132,7 +132,7 @@ The initial target is a team with several product models and knowledge spread ac
 
 No automatic collection of all store pages, chatbot UI scraping, inventory measurement, buyer redirection, searches of past customers, revenue forecasts, automatic publishing, or bulk article writing. AI does not decide on its own that a claim is safe.
 
-> If paid access fails, keep import fully functional and disclose the limitation. Remove claims of live testing from the demo unless they can be proven. Jira, evidence-based decisions, and new data remain required.
+> GD-12 is deferred beyond Codegeist. Omit the provider, queue, key, billing and egress from this build. Keep real Confluence, Jira, recheck, history and clean installation mandatory.
 
 ## 05 Product and fact setup
 
@@ -147,7 +147,7 @@ No automatic collection of all store pages, chatbot UI scraping, inventory measu
 | Comparators | Runner A, Runner B | 1–5 models or brands. Label each type and show brand and model counts separately. |
 | Market and language | ID, en or id | P0 uses a two-letter country code and English or Indonesian. One combination per check. |
 | Product and evidence | RX42, page 12345 | Specify the product key and Confluence page ID on the same site. Choose one fact topic. |
-| Public page | https://shop.example/runner-x | HTTPS URL without parameters or credentials. Paste relevant text and its capture date before proposing an edit. |
+| Public page | https://shop.example/runner-x | HTTPS only. Reject credentials and query delimiters, strip fragments and normalize host and default port. Preserve path differences. Request a stable URL for query-only variants. |
 
 ### Source-of-truth contract
 
@@ -165,14 +165,13 @@ P0 relies on the organization’s editorial process. Limit page editing rights t
 | --- | --- | --- |
 | Try sample | Load the question and 5 synthetic answers from section 25. | Run the same calculations on new data. If the question changes, clear the answers and direct the user to import or live testing. |
 | Import answers | Paste one answer per card or select a JSON file. Label its origin, time, channel, and market. | Support examples from ChatGPT web, Gemini web, Claude web, or another legitimate export. Mark as **User supplied**. One batch per source. |
-| Live check | Send 3 separate requests with the same question through the OpenAI API. | Show the call count and an outgoing-data preview. Require consent. Show **OpenAI API · Web search**, the actual model, and the time. |
 
 ### Questions that can be compared
 
 - Length: 10–300 characters. Reject monitored brand, model, and competitor aliases. Offer a neutral replacement example. Avoid names, contact numbers, orders, confidential prices, and internal conversations.
 - One batch holds 1–10 answers. All must use the same question, market, language, and channel. Record the model version if known; otherwise show **Unknown**.
 - Imported origin is based on the user’s description. Do not claim the attempts are independent. Keep the simulation label on results, exports, and tasks based on sample data.
-- If the user changes the question or market, start a new check. If an alias changes, recalculate using the old answers and request another review.
+- A new question or market needs fresh observations. Alias changes create an immutable derived run after validating the original question again. Return INVALID_INPUT if now leading. Preserve the parent, original answers and expiry, reset review and never treat this as a new observation.
 
 > API answers can differ from consumer apps because of context, personalization, model, and search. Do not combine counts across channels or treat five results as five buyers.
 
@@ -182,10 +181,10 @@ P0 relies on the organization’s editorial process. Limit page editing rights t
 
 ### Definitions shared by the UI and tests
 
-1. Use completed, non-empty answer text. Remove URLs, citation metadata, and repeated attempt IDs. Exclude failures, flagged refusals, and truncated results. Show how many were excluded and why.
-2. Normalize Unicode NFKC, capitalization, whitespace, and punctuation. Match complete token sequences from an explicit name or alias. **Runner X2** does not match **Runner X**. Do not infer a model name from its brand alone.
+1. Use completed nonempty observations. Exclude failures, refusals and truncations with reasons. Keep visible Markdown labels, strip destinations, URLs, bare domains and citation metadata.
+2. Normalize Unicode NFKC, capitalization, whitespace, and punctuation. Match complete token sequences from an explicit name or alias. **Runner X2** does not match **Runner X**. Do not infer a model name from its brand alone. Count literal brand tokens even within model names. Warn about short or generic aliases with context.
 3. For each answer, count whether the target appears, whether the brand is explicitly named, and which competitors appear. Mark a **miss** when at least one competitor appears and the target model does not. Two competitors in one answer still count as one miss.
-4. For imports, reject repeated IDs with different content. If the same text has different IDs, ask the user to confirm that these are distinct observations. Store the origin of each observation. Flag negative or irrelevant answers for review without removing valid results.
+4. Reject repeated attempt or source observation IDs. For equal text after normalization, require confirmation of distinct observations. Keep independent attempts with matching text. Preserve provenance. Count negative mentions but require human confirmation of positive alternatives for review.
 
 ### Reproducible example counts
 
@@ -207,12 +206,13 @@ P0 relies on the organization’s editorial process. Limit page editing rights t
 
 | Order and condition | Result | User action |
 | --- | --- | --- |
-| 1 · Question names a monitored entity or input is malformed | INVALID_INPUT | Fix the input. Do not call the provider. |
+| 1 · Question names a monitored entity or input is malformed | INVALID_INPUT | Fix the input. Correct before counting. |
 | 2 · Fewer than 3 valid answers | NEED_MORE | Add observations under the same conditions. |
 | 3 · Target appears in at least half the answers or fewer than 2 misses | NO_SIGNAL | Show the counts. Stop proposals based on this signal. |
-| 4 · Active facts conflict, or the site states the opposite | CONFLICT | Ask the owner to resolve the conflict. |
-| 5 · Wrong market, unapproved status, expired fact, or changed source version | VERIFY_FACT | Reread the source and review again. |
-| 6 · Any buyer requirement fails | NOT_FIT | Name the unmet requirement. Close the check. |
+| 4a · Distinct statements in matching active approvals | CONFLICT | Ask the owner to resolve the discrepancy. |
+| 5 · Missing valid approval, wrong market, expired, malformed or changed source | VERIFY_FACT | Refresh the source or request a correction. |
+| 5b · Page contradicts a verified active statement | CONFLICT | Show the discrepancy and request review. |
+| 6 · Any buyer requirement fails | NOT_FIT | Name the unmet requirement. Close without requiring a page excerpt. |
 | 7 · Fit is uncertain, quotes do not support it, or page text has not been reviewed | REVIEW | Check requirements, mention context, and page. |
 | 8 · The same meaning is already stated | COVERED | Do not propose duplicate copy. |
 | 9 · All checks pass and the fact is missing from confirmed text | READY | Open the brief, review it, then choose whether to create a task. |
@@ -221,11 +221,13 @@ P0 relies on the organization’s editorial process. Limit page editing rights t
 
 The app highlights phrases from **terms** in answers and public text. In **Possible explanation**, pair a competitor sentence containing a phrase with product evidence. If there is no relevant sentence, show **Reason unknown**. The absence of a keyword does not prove information is missing. Show the quote and **Present / Missing / Conflicting / Unsure** buttons. If a keyword matches but the user selects **Missing**, require a reason.
 
-The reviewer confirms that at least two misses contain relevant alternatives, checks every buyer requirement, then explains **Fits / Does not fit / Unsure**. The initial state is always unreviewed. Two different active statements for the same key trigger CONFLICT until the owner leaves one version. A claim expiring today remains valid through the end of that UTC date.
+Only current PUBLIC_OK facts matching product, market and topic through today UTC qualify. Flag inactive drafts alongside a valid approval without using them. Hide protected data and block on access loss. Keep unanswered checks pending. If the model has zero mentions and fewer than two tracked misses, show the comparator count and offer review of the competitor list.
+
+Start unanswered. Confirm two distinct misses positively recommending suitable alternatives. The same competitor may qualify twice. Reviewers confirm the requirements from the question and give a reason per stable requirement ID. Keep uncertainty explicit. Save incomplete work without page evidence. Require nonempty text and capture time when submitting coverage.
 
 ## 09 The copywriter brief
 
-**One READY result creates at most one active task for the same product, page, market, and topic.** Copywriters need to know which fact they can use, where to make the change, and how to verify it.
+**Only READY permits handoff.** Reserve one scope across manual and automated handoffs. Independent submissions outside the app cannot be deduplicated.
 
 ### Jira task preview in English
 
@@ -236,12 +238,12 @@ The reviewer confirms that at least two misses contain relevant alternatives, ch
 | Observation | Runner X appeared in 1 of 5 simulated answers. Four mentioned a tracked alternative without Runner X. |
 | Verified fact | Runner X has a Wide option in EU 42 in Indonesia at IDR 799,000. Source · Demo product facts, version 3. |
 | Requested edit | Explain available widths beside the size selector on https://shop.example/runner-x. |
-| Suggested FAQ | Does Runner X come in Wide in EU 42? Yes. In Indonesia, Runner X offers a Wide option in EU 42. |
+| Suggested FAQ | What should buyers know about Wide fit? Runner X has a Wide option in EU 42 in Indonesia at IDR 799,000. |
 | Review criteria | Verify the market and current product facts. Match the brand voice. Do not promise stock, medical benefits, AI placement or sales. Add the published URL and review date. |
 
 ### Where does the proposed copy come from?
 
-Use the English-language template in the app. P0 fills in the question, counts, and approved fact excerpts. For a new product, use the safe wording **“What should buyers know about {topic}?”** followed by an approved statement. If the fact is in another language, ask an editor to prepare an English version for the demo project. The user can edit the wording in the preview. The FAQ above shows an edited example.
+Allow a validated summary and selection among fixed templates using the exact approved statement. Offer the verbatim statement as fallback. Keep facts, source version, placement, counts and review criteria server-generated. Any edit invalidates confirmation. Editors adapt copy through the publication process.
 
 Show every field that will be copied. Editing must not change the source or counts. Keep creation disabled until the user confirms **I reviewed the claim and project audience**. Do not move internal pages, customer ticket content, or complete AI answers into the project.
 
@@ -283,20 +285,20 @@ Show every field that will be copied. Editing must not change the source or coun
 | --- | --- |
 | Header | GEO Discovery · New check · History · Products |
 | Two inputs | Product [Runner X] · Buyer question [Which running shoes for wide feet ...?] |
-| Source | Sample / Import / Live · Market ID · English · Check now |
-| Waiting | 2 of 3 attempts complete · Leave safely · View history |
+| Source | Sample / Import · Market ID · English · Check now |
+| Waiting | Import progress, valid and failed counts, and recovery action |
 
 ### B · Evidence
 
 | Section | Information to inspect |
 | --- | --- |
 | Results | Runner X 1/5 · Brand R 2/5 · 4 answers mention alternatives without Runner X. |
-| Evidence | Answers, Product facts, and Public page tabs. Open original answers, citation links, versions, and dates for each source. |
+| Evidence | Compare answers → Check fit → Review page. Keep the question, mode, product and market visible. Reopen original sources on demand. Show a compact read-only approved fact in step 3. |
 | Decision | Checklists for fit, relevant answers, and public information. **Why this result?** explains the failed condition and next step. |
 
 ### C · Brief and History
 
-Show an editable summary, project audience preview, **Create Jira issue**, then **Open issue**. In History, show the product, question, mode, time, result, and recheck or delete actions. Older versions are read-only.
+Show an editable validated summary and wording selector, project audience preview, **Create Jira issue**, then **Open issue**. In History, show the product, question, mode, time, result, and recheck or delete actions. Older versions are read-only.
 
 ### Failure behavior
 
@@ -315,16 +317,14 @@ Show an editable summary, project audience preview, **Create Jira issue**, then 
 | Custom UI · jira:projectPage | Forms, evidence views, preview, and history. Use @forge/bridge to invoke resolvers and open permitted links. |
 | Resolver · @forge/resolver | Validate inputs and trusted context, check permissions, read Confluence, evaluate decisions, and create issues as the user. |
 | Domain · plain TypeScript | Normalization, counts, decision rules, brief templates, and comparisons. No network access. |
-| Forge KVS · @forge/kvs | Per-user profiles, limited observations, decisions, history index, and duplicate guard. |
-| Queue · @forge/events | One event per live attempt. The consumer processes only approved public data and does not fetch private pages. |
-| External provider | Only api.openai.com from the backend for Live mode. No additional server, crawler, or external database. |
+| Forge storage | Private records in KVS. Prove conditional entity transactions for shared reservations before enabling handoff. |
 
 ### Project setup order
 
 1. Install a Node version supported by Forge CLI. Run `npm install -g @forge/cli`, `forge login`, then `forge site provision` if a development site is needed. Protect the token. [S3]
 2. Use `forge create` and select the Jira project page Custom UI template. Set runtime to `nodejs24.x`. In `app.compatibility`, set Jira required true and Confluence required false from the start. [S8-S9]
 3. Build the frontend resource at the manifest path. Run `forge lint`, `forge deploy`, and `forge install --demo-site` for a demo site or `forge install` for another site. Install Jira first. Connect Confluence on the same site.
-4. Confirm that ordinary users can open the project page before building charts or external integrations. Test each permission change with the appropriate install or upgrade.
+4. Confirm that ordinary users can open the project page before building charts or external integrations. Test each permission change with the appropriate install or upgrade. Confirm separate site and admin/member accounts early. Measure permission checks, source reads and write latency. Run the two-worker experiment in §14.
 
 ## 13 Data and operations contract
 
@@ -333,9 +333,9 @@ Show an editable summary, project audience preview, **Create Jira issue**, then 
 | Object | Minimum fields and rules |
 | --- | --- |
 | Product | id, revision, productKey, brand, model, aliases, rivals, market, locale, pageId, topic, publicUrl. Profile is scoped to the user and project. |
-| Run | id, parentId?, productRevision, question, source, channel, modelVersion, country, locale, configHash, createdAt, expectedCount, state. Save the comparator configuration as it was at the time. |
+| Run | id, parentId?, productRevision, question, source, channel, modelVersion, country, locale, configHash, createdAt, expectedCount, state. Save the comparator configuration as it was at the time. | Store an immutable product snapshot. Page history by installation, project and user.
 | Attempt | runId, attemptId, status, capturedAt, text, citations, providerId?, errorCode?. One key per attempt. |
-| Review | runId, pageVersion, factHash, excerpt, capturedAt, fit, fitReason, relevantIds, coverage, coverageReason, reviewer, reviewedAt. Do not store internal page contents. |
+| Review | Schema version, run ID, source and fact versions, relevance status and selected IDs, stable requirement IDs with fit and reason, optional excerpt, capture time, coverage and reason, reviewer and time. Exclude private page contents. |
 | Handoff | scopeHash, runId, reviewHash, state, issueId?, issueKey?, createdAt. Distinguish PENDING, CREATED, UNKNOWN, and CLOSED. |
 
 ### Operations called by the UI
@@ -355,21 +355,28 @@ Show an editable summary, project audience preview, **Create Jira issue**, then 
 
 | When | Call and follow-up |
 | --- | --- |
-| Every project operation | GET /rest/api/3/mypermissions with projectId from the resolver. BROWSE_PROJECTS is required. Check CREATE_ISSUES again before writing. |
+| Every project operation | GET /rest/api/3/mypermissions with trusted projectId and explicit permissions. Require BROWSE_PROJECTS and recheck CREATE_ISSUES before handoff. Check project administration and issue access for reconciliation. |
 | During review and before creating a task | GET /wiki/api/v2/pages/{id}?body-format=storage. Check that the page is active and read its version. Parse permitted table text without executing HTML or macros. |
+
+Use a non-executing parser with external entities disabled. Locate the unique Product facts table using §05 headers. Decode entities, nested text, date attributes and supported status labels. Reject ambiguous tables, unsupported macros and noncurrent pages with precise row or column guidance.
+
+| Jira metadata | Required behavior |
+| --- | --- |
 | When selecting an issue type | GET /rest/api/3/issue/createmeta/{projectIdOrKey}/issuetypes, then subpath /{issueTypeId}. Read pagination, select a creatable non-subtask type, and check required fields. |
 | Optional, need-related issues | POST /rest/api/3/search/jql. Use validated project and keys. Fetch minimal fields. Count unique issues selected by a human without copying issue contents. |
 
 ### Safely create one task
 
-1. Create a unique scope from installation, project, product, market, canonical URL, topic, and demo or live mode. Use a shared key across users only to prevent duplicates. Check issue-view permission before showing its link.
-2. Reread facts, version, and permissions. Stop writing if evidence changed. Save a KVS reservation with `keyPolicy: FAIL_IF_EXISTS`. If a key exists, inspect it without creating a second issue. [S15]
+1. Derive the shared key from installation, project, shared product key, market, canonical page, topic and demo boundary. Real imports and future Live share production scope. Exclude user and run.
+2. Recheck permissions, source version, facts, exact payload and reservation generation. Require exclusive creation without active TTL. In GD-02 prove conditional transitions and deletion protection with competing workers. First-writer protection alone is insufficient. Block affected writes if the proof fails.
 3. Send one POST /rest/api/3/issue. Use project.id, issuetype.id, summary, and a description in Atlassian Document Format. Save the id and key from a successful response.
-4. If required fields are unsupported, direct the user to create the task manually using the reviewed brief. On timeout, keep status UNKNOWN and reconcile manually. Do not retry the POST automatically.
+4. Unsupported required fields allow explicit manual export after acquiring the same reservation. Preview takes no lock. Explain the hold before export. Keep the hold until reconciliation. Embed an opaque reference in both paths. Never send an automatic POST for a manual export.
+5. On timeout, crash or uncertain acceptance, keep UNKNOWN or stranded PENDING locked. No blind retries or manual fallback. A project administrator with current access verifies project, scope, issue and reference. Link confirmed success. Require proven noncreation and a terminated worker before retry. Neither elapsed time nor empty search suffices. Protect every transition against stale workers and concurrent reconcilers.
+6. Page verification is separate from closure. An authorized administrator confirms Jira completion before CLOSED. Require new evidence and review to reopen. Invalidate stale previews across deletion, closure, expiry and recreation.
 
 ## 15 Live API testing
 
-**One automated provider for P0.** The initial choice is the OpenAI Responses API with web search. The API lets the app send new questions in a controlled way. Confirm model access with one small test before recording a demo. [S16-S19]
+**Deferred roadmap only.** GD-12 is outside the competition release. Revalidate all model, cost, privacy, quota and runtime assumptions below before future use.
 
 ### Server request
 
@@ -390,7 +397,7 @@ Show an editable summary, project audience preview, **Create Jira issue**, then 
 
 ## 16 Security and privacy
 
-**Main boundary** · Only a reviewed public question, language, country, and fixed instructions may be sent to the AI provider. Product-fit evaluation, matching, and brief creation happen in Forge.
+**Competition boundary** · Process samples and imports in Forge. Send no content to an AI provider.
 
 ### Pilot data policy
 
@@ -399,12 +406,11 @@ Show an editable summary, project audience preview, **Create Jira issue**, then 
 | Private pages and Jira issues | Fetch when needed. Store IDs, version, and fact hash, not document bodies. | Read again as the user. If access is revoked, hide facts and block handoff. |
 | Questions, answers, and public text | KVS per user and project, with a 7-day access limit. Maximum 12,000 characters per answer and 20,000 per page text. | Delete button. Reject expired data when reading. TTL and scheduled cleanup for residual records. |
 | Profiles and work links | Keep profiles until deleted. Keep the task index while active, then up to 30 days after closure. | Show issues only to users with permission. Deleting a run does not delete a Jira issue already created. |
-| Secrets and logs | OPENAI_API_KEY in an encrypted Forge variable per environment. Technical logs contain no content or credentials. | Use `forge variables set --encrypt` through a secure prompt. Redeploy after a change. [S20] |
+| Logs | Technical state and trace IDs only. | Exclude credentials, hidden issue keys and user content. |
 
-### Conditions before enabling Live
+### Required input and deletion safeguards
 
-- Live mode is off by default. The app owner sets an account-level cost limit, the GEO_LIVE_ENABLED switch, and a daily quota. Show a preview for every submission. The user must consent to outbound data. Do not ask judges for their own key.
-- Reject recognized email, order number, phone number, or secret patterns. Ask users to redact other details. **store false** does not guarantee the provider deletes all logs. Explain the provider policy. [S19]
+- Reject sensitive inputs and ask users to redact private information. Future GD-12 requires explicit consent, provider retention disclosure, cost limits and verified attempt admission.
 - Treat AI responses, imported files, and page text as untrusted data. Render plain text. Validate schema and file size (512 KB maximum), require HTTPS links, and escape output. Do not fetch user URLs from the server or run commands found in sources.
 - Before deleting active data, show what will be lost, cancel pending work, and prevent late events from recreating deleted records.
 
@@ -449,7 +455,7 @@ Recruit 3–5 marketers, including users of GEO tools. Ask them to show a recent
 | A08 | Lamp product, new question, different answers | Count the new data. Changing evidence changes the decision. |
 | A09 · Forge | Page access revoked, another user’s run, or forged project | Reject reads and writes. No history leak. |
 | A10 · Forge | Double-click, Jira timeout, or unsupported required field | At most one task, reconcile uncertainty, provide a safe manual alternative. |
-| A11 · Forge | Missing key, 429, repeated event, search failure | Clear status, no duplicate charge for the same event, imports remain available. |
+| A11 · Deferred with GD-12 | Provider quota, failure and redelivery | Record as deferred. Require no duplicate billing before future activation. |
 | A12 · UI | Question changed, narrow screen, keyboard navigation, rerun | Do not reuse old results. Evidence opens and comparisons remain honest. |
 | A13 · Forge | Delete run, wait for a late event, try install link from outside the team | Run does not return. A new user can test sample and new input. |
 
@@ -459,16 +465,14 @@ Recruit 3–5 marketers, including users of GEO tools. Ask them to show a recent
 
 | WIB date | Builder A | Builder B | Required end-of-day result |
 | --- | --- | --- | --- |
-| Thu 17 Dec | Open sample, agree on data format and counts. GD-01. | Prepare Forge, team access, project, and connection. GD-02. | Visible in Jira. Both people run reference cases. |
-| Fri 18 Dec | Profiles, imports, results, and quotes. GD-03, 05. | Storage, authorization, and Confluence reads. GD-04, 06. | A new question can be counted. Real fact version is visible. |
-| Sat 19 Dec | Evidence review, statuses, and brief preview. GD-07, 09. | Project permissions and safe Jira creation. GD-08, 10. | One end-to-end flow creates one real task. Duplicates are prevented. |
-| Sun 20 Dec | History, recheck, and failure states. GD-11, 13. | Live provider, quota, and events. GD-12, 14. | Test new data and failures. Decide Live status. Freeze features. |
-| Mon 21 Dec | Cross-test, measure time, record video, and prepare copy. GD-15, 17. | Production, distribution link, and clean install. GD-16, 18. | Judges can repeat the demo. Save the Devpost draft. |
+| Kickoff | Agree contracts and domain fixtures. | Verify site access and storage transitions. | Record remaining work and hours by owner. |
+| Sun 20 Dec | Import, evidence, review, preview and pure parsing fixtures. | Confluence, storage, permissions and safe Jira creation. | Risk review at 16:00. Target internal demo at 18:00. |
+| Mon 21 Dec | Recheck, history, accessibility, paired comparison and English demo. | Harden writes, verify permissions and rehearse authorized clean installation. | Freeze features by 12:30. Reserve time for tests and submission. |
 | Tue 22 Dec | Review video, guide, and entry fields. GD-19. | Recheck link and permissions. GD-20. | Submit before 18:00 WIB and save confirmation. |
 
 ### If running late
 
-Cut Rovo, additional issue reads, and visual polish first. If Live cannot be tested by 20 December, state that import is how to use the competition version. Do not sacrifice new data, fact sources, access controls, duplicate prevention, or clean-install testing time.
+If blocked on 20 December, demonstrate available sample and import paths internally. Keep P1 deferred. Withhold release if mandatory evidence, access controls, duplicate prevention or clean installation are incomplete.
 
 > Start GD-01 and GD-02 in parallel. Use the task list in section 23 for order, dependencies, estimated hours, and completion criteria. These estimates are working assumptions to adjust after the first Forge test.
 
@@ -489,7 +493,7 @@ Cut Rovo, additional issue reads, and visual polish first. If Live cannot be tes
 - **00.00–00.30** · A buyer searches for Wide shoes. Show the question and labeled simulated data.
 - **00.30–01.20** · Open the counts. Explain the distinction between brand and model names. Select an answer that mentions only a competitor.
 - **01.20–02.25** · Show the team’s sample Confluence fact page and product text that does not explain width. Review it as a marketer.
-- **02.25–03.20** · Edit one sentence in the preview, create a real issue, and open it.
+- **02.25–03.20** · Choose a template, validate the summary and audience, create one issue and open it.
 - **03.20–04.15** · Show corrected text and COVERED status. Show a second, different input. End with the decision, without promising a sales increase.
 
 **Bonus** · Consider Best Agents only if the rovo:agent module truly works and can explain permitted evidence. Without that proof, submit to the main track only. [S2, S22]
@@ -510,7 +514,7 @@ Cut Rovo, additional issue reads, and visual polish first. If Live cannot be tes
 - Confirm that the team meets requirements, all members are registered, and one representative owns the submission. Verify original work and permission to use materials, APIs, and data.
 - Fill in the feature description, problem, users, use of Forge and Atlassian products, track, installation link, and complete setup instructions. Include bonus evidence only if selected.
 - Publish a public YouTube demo, preferably under 5 minutes. Use English or provide English translations for all materials. Avoid third-party brands and copyrighted material without permission.
-- Open every link from another account. Submit and save proof. Do not change the submission after the deadline. Keep links and test access available throughout judging, 5 January to 3 February 2027.
+- Open every link from another account. Submit and save proof. Do not change the submission after the deadline. Keep links and test access available throughout judging, 5 January to 3 February 2027. Keep the submitted build stable through 4 February 2027 at 08:00 WIB. Use staging for further changes and verify media rights before recording.
 
 > Pause submission if judges cannot use the link, the video shows unavailable capabilities, or data access is unsafe. Fix these before the internal deadline.
 
@@ -552,7 +556,7 @@ Reviewed on 17 December 2026. Select a reference name to open its source. Offici
 
 ## 23 Implementation backlog
 
-Every task was **not started** when this document was drafted. GD IDs are local planning codes. Titles and acceptance criteria are in English for use in issues. The combined estimate for both builders is 57.5 hours.
+GD dates and hours below are original estimates. Use §19 for current checkpoints. Removing GD-12 leaves 53.5 of 57.5 original hours. The alternative 39-hour schedule excludes retained safeguards. Re-estimate by owner after GD-02.
 
 ### GD-01 Define the product decision contract
 
@@ -569,7 +573,7 @@ Every task was **not started** when this document was drafted. GD IDs are local 
 
 - **Prerequisite** · None
 - **Reference** · PRD 12–14 · Test A09
-- **Work** · Provision the test site and contributor access. Define Jira as required and Confluence as optional.
+- **Work** · Provision the test site and contributor access. Define Jira as required and Confluence as optional. Prove the conditional storage design, same-site read and second-site access plan before committing to write support.
 - **Done when** · Both builders can open a project page. Test an authenticated resolver and confirm project context.
 
 ### GD-03 Build product setup and answer import
@@ -632,7 +636,7 @@ Every task was **not started** when this document was drafted. GD IDs are local 
 
 - **Prerequisite** · GD-07, GD-08
 - **Reference** · PRD 09, 11 · Tests A01, A10
-- **Work** · Show editable proposed wording, protected evidence, and explicit audience consent.
+- **Work** · Allow summary validation and template selection. Protect approved content and require audience consent.
 - **Done when** · A reviewer can preview without writing and can open a successfully created issue.
 
 ### GD-10 Create a single Jira issue safely
@@ -641,7 +645,7 @@ Every task was **not started** when this document was drafted. GD IDs are local 
 
 - **Prerequisite** · GD-07, GD-08
 - **Reference** · PRD 09, 14, 16 · Tests A05, A09–A10
-- **Work** · Add conditional reservation, source freshness, and a recovery path for ambiguous writes.
+- **Work** · Implement §14 shared reservations, conditional transitions, explicit manual export and administrator reconciliation.
 - **Done when** · Double clicks in two sessions create one issue. A timeout enters reconciliation.
 
 ### GD-11 Add page verification and comparable reruns
@@ -653,9 +657,9 @@ Every task was **not started** when this document was drafted. GD IDs are local 
 - **Work** · Show previous and new public text, separate page review from visibility, and add deletion.
 - **Done when** · Updated text yields COVERED. Incompatible sources are flagged. Original runs remain unchanged.
 
-### GD-12 Connect the opt-in web search provider
+### GD-12 Deferred · opt-in web search provider
 
-**P0** · Builder B · 2026-12-20 WIB · 4 hours
+**Post-competition** · Builder B · Original estimate 4 hours
 
 - **Prerequisite** · GD-04, GD-05
 - **Reference** · PRD 06, 15–16 · Tests A03, A11
@@ -667,18 +671,18 @@ Every task was **not started** when this document was drafted. GD IDs are local 
 **P0** · Builder A · 2026-12-20 WIB · 3 hours
 
 - **Prerequisite** · GD-11
-- **Reference** · PRD 06, 11, 16 · Tests A11–A12
-- **Work** · Exercise keyboard navigation, smaller screens, partial results, source changes, and live consent.
+- **Reference** · PRD 06, 11, 16 · Test A12
+- **Work** · Exercise keyboard navigation, narrow screens, partial imports, access changes and recovery.
 - **Done when** · Every state explains the next step. Verify the 360 px layout and a complete keyboard run.
 
 ### GD-14 Exercise failure modes and freeze scope
 
 **P0** · Builder B · 2026-12-20 WIB · 2 hours
 
-- **Prerequisite** · GD-10, GD-12
-- **Reference** · PRD 14–16, 19 · Tests A09–A13
-- **Work** · Test duplicate events, timeouts, deletion, and access changes. Decide whether Live is demonstrable.
-- **Done when** · Repeated events do not cause double charges. Remove claims about disabled features.
+- **Prerequisite** · GD-10
+- **Reference** · PRD 14, 16, 18 · Tests A09, A10, A12, A13
+- **Work** · Test ten sessions in two projects, access loss, throttling, manual and automatic races, stale workers, uncertain writes and deletion.
+- **Done when** · Required checks have evidence. Keep provider-only A11 deferred and label failures honestly.
 
 ### GD-15 Run the two-person task comparison
 
@@ -743,7 +747,7 @@ Use PRD sections 05–16 as the product reference. This page describes implement
 1. A writes the first test for A01 using data from section 25 and reference results from section 26. B creates the Forge page and one resolver that returns only the current user’s capabilities.
 2. Agree on the response for one result card. A builds the two-input form and evidence list from JSON. B builds a server validator to reload the profile and create a run in the active project.
 3. Connect **Try sample** to the same counting path as **Import answers**. Counts must change when answers are edited. Keep fixtures with human reference answers separate from data loaded by the UI.
-4. Connect Confluence, review, preview, and Jira. Test stale versions before enabling the external provider. Complete failure states after the main flow works.
+4. Connect Confluence, review, preview and Jira. Exercise stale versions, failure states and access changes.
 
 ### Suggested structure
 
@@ -760,8 +764,6 @@ src/
     store.ts                keys, TTL, index, and reservation
     confluence.ts           fact table and version hash
     jira.ts                 permissions, metadata, ADF, and reconciliation
-    live.ts                 provider with timeout and quota
-  consumer.ts               one event per attempt
 static/app/src/
   Check.tsx   Evidence.tsx   Brief.tsx   History.tsx   Product.tsx
 tests/
@@ -772,22 +774,24 @@ tests/
 
 | invoke | Browser input allowed | UI response required |
 | --- | --- | --- |
+| getCapabilities | no client authority | allowed actions and setup guidance |
 | saveProduct | optional id, revision, validated profile | productId, revision, warnings |
 | startRun | productId, revision, question, source, batch or consent, clientRequestId | runId, state, expectedCount, sourceLabel |
 | getRun | runId | state, counts, attempts, missIds, skipped, decision, reason, availableActions |
 | getEvidence | runId | approvedRow if permitted, sourceVersion, factHash, page URL, access status |
-| reviewRun | runId, sourceVersion, factHash, publicText, capturedAt, fit, fitReason, relevantIds, coverage, coverageReason | decision, reason, reviewHash |
-| previewBrief | runId, reviewHash, proposedWording | summary, descriptionPreview, availableTypes, disclosure |
-| createIssue | runId, reviewHash, typeId, proposedWording, consent, previewHash | state and issueKey if readable |
+| reviewRun | runId, schemaVersion, sourceVersion, factHash, relevance status and IDs, requirements with fit and reasons, optional page evidence per §08 | decision, reason, reviewHash |
+| previewBrief | runId, reviewHash, typeId, summary, templateId | validated preview, available types, audience, previewHash |
+| createIssue / reserveManualHandoff | runId, reviewHash, typeId, validated summary, templateId, consent, previewHash | authorized issue link or held state and allowed action |
+| reconcileHandoff | reference, expected generation, candidate key or verified outcome | authorized result or generic hold |
 | reviewUpdate | runId, publicText, capturedAt, coverage, coverageReason | pageStatus, reviewedAt, nextAction |
 | listRuns / deleteRun | cursor or runId | permitted list or deletion result |
 
-Return successful responses as `ok, data`. Failures have `ok=false, code, message, retryable, traceId`. Handle codes such as FORBIDDEN, BAD_INPUT, VERSION_CHANGED, SOURCE_UNAVAILABLE, QUOTA_REACHED, PROVIDER_TIMEOUT, UNSUPPORTED_FIELDS, and WRITE_UNKNOWN. Do not send stack traces, tokens, or raw provider response content.
+Return ok and data or a stable code, field, safe message, recovery action, possible effects, retry bound, earliest retry and trace ID. WRITE_UNKNOWN allows zero retries until reconciliation. Never disclose private content or credentials.
 
 #### Import shape
 
 - Accept only the `batch` object from section 25 as import input. The complete JSON for local tools contains `source` and `review`, which the import endpoint must reject. Enforce a strict schema. Product, authorization, decisions, and approval cannot be imported with answers.
-- Preserve `kind=SIMULATED` for demos. For other uploads the user identifies as real, use `USER_SUPPLIED` and label them accordingly. Only the backend may generate `LIVE`. For imports, channel identity is the user’s description. Show the origin for every result.
+- Preserve `kind=SIMULATED` for demos. For other uploads the user identifies as real, use `USER_SUPPLIED` and label them accordingly. Reject imported LIVE provenance. For imports, channel identity is the user’s description. Show the origin for every result.
 - For manual cards, use a random observation ID and UTC timestamp per answer. Ask the user to enter the source, confirm the question is the same, confirm each identical repeat, and state that they have the right to use the data. Do not accept raw customer ticket contents.
 - User-pasted text represents an excerpt. Use the phrase **Missing from reviewed text**. Never conclude that a fact is missing from the whole site. If the page is incomplete, the user selects **Unsure**.
 - The app must not trust READY status, age, approval, or counts from a file. Start new data with an empty review. Offline snapshots are test inputs only. For connected data, use server time and the current source version.
@@ -796,19 +800,18 @@ Return successful responses as `ok, data`. Failures have `ok=false, code, messag
 
 For each answer, store the original text span that triggered a match. Exclude URLs from counting but retain valid source links in the view. If a competitor phrase and product term appear in the same sentence, show this as a hypothesis and link to that sentence. Without a relevant quote, state that the cause is unknown. Count negative mentions of the product and allow users to flag them.
 
-Build `configHash` from canonical JSON containing the question, market, language, source, channel, model version, instruction version and search parameters, product, and sorted alias set. Do not include date or page text in this hash. Build a separate `reviewHash` containing page version, fact hash, public text hash, reviewer choices, and answer hash. Build `previewHash` from reviewHash, issue type, and the exact content to be sent. Verify again on final click.
+Build `configHash` from canonical JSON containing the question, market, language, source, channel, model version, instruction version and search parameters, product, and sorted alias set. Do not include date or page text in this hash. Build a separate `reviewHash` containing page version, fact hash, public text hash, reviewer choices, and answer hash. Build `previewHash` from reviewHash, reservation generation, issue type, and the exact content to be sent. Verify again on final click.
 
 #### Write integrity
 
 - Browser context does not determine ownership or project. Get resolver context, check Jira access, and reread the source just before writing. If the version changed, invalidate old consent. Prevent reuse of an old preview.
-- Use a unique key from project, product key, market, normalized URL, topic, and demo or live mode. Do not include user or run in this key. New writing for a closed topic requires a new decision, new evidence, and verification that the old issue was handled. Do not release an active key just because its TTL expired.
-- If create returns success, link the issue. If the response is uncertain, store UNKNOWN. A permitted user must check Jira before linking a found issue or allowing another attempt. Do not show issue metadata they cannot access.
+- Apply the cross-user key and closure rules in §14. Keep real imports separate from demos. Reserve the same production scope for any future provider.
+- Apply §14 on uncertain writes. Allow only administrator reconciliation. Never expose inaccessible issue metadata.
 - Check the version again when opening the brief. A PUBLIC_OK statement already shared does not disappear from Jira automatically when Confluence access changes. Explain this before confirmation and limit task content.
-- Run the consumer with a random ID that refers only to an approved public request. Before sending, check quota, cancellation status, and the unique attempt key. Recheck the parent record before storing results. Discard results if the parent is missing. Limit new attempts to the remaining quota.
 
 ### Release decisions
 
-- Record **Live enabled** only after a permitted test in the target environment succeeds, citations are clickable, and the cost limit works. Disable Live if only a mock exists. If the feature is cut, mark GD-12 as deferred in release notes; do not report it as passed.
+- Record GD-12 and the provider-only A11 checks as deferred. Publish only verified capabilities.
 - In distribution settings, choose Jira as the primary app. If both apps are selected in the installation link, use a site with both and test installation and connection. State the configuration actually tested in the judge guide. Sample mode without a Confluence connection is different from installing on a Jira-only site.
 - Test deletion, user permission changes, and reconciliation as both an admin and an ordinary member. Record results using section 26’s format. Check every video claim against the installable version.
 
@@ -1119,8 +1122,8 @@ A marketer can check whether a product that fits a buyer's request is missing fr
 
 1. Select **Try sample**. Keep Runner X and the prefilled question. Choose **Check now**.
 2. Verify 1 of 5 answers name Runner X, 2 name Brand R, 4 name Runner A and 3 name Runner B. Four distinct answers mention an alternative without Runner X. Select the count to see answers 01, 02, 04 and 05.
-3. Open **Review evidence**. Mark answers 01 and 04 as relevant. Check that the supplied product record covers Indonesia, a Wide option in EU 42 and a price of IDR 799,000. Choose **Fits** and record this reasoning.
-4. Read the supplied public page excerpt. Choose **Missing** and explain that it only lists sizes and price. Review the proposed edit. The simulation label must stay visible. You can stop here.
+3. Open **Review evidence**. Answer 03 names the model. Select 01 and 04 as positive alternatives. Confirm the requirements and explain each fit decision using the Indonesian price, Wide option and EU 42.
+4. Compare the fact reminder with the supplied excerpt. Confirm its capture time, choose **Missing** and explain the gap. Select a wording template. Keep the simulation label visible. You may stop at preview.
 5. In the test project only, confirm the destination, the audience and the approved claim. Select **Create Jira issue**. Open the resulting **[DEMO]** issue. Repeating the same handoff should link to the existing visible issue.
 
 ### B. Change the outcome
@@ -1152,11 +1155,8 @@ The target should appear in 0 of 3 answers, with three misses. Now replace answe
 1. Use a Confluence page on the same site. Follow the product facts template in section 25 and grant this tester read access. Copy its actual numeric page ID into a **new** Runner X profile. Use the product key RX42, market ID, language English, topic Wide fit, model Runner X, brand Brand R, alternatives Runner A and Runner B, and the fictional public URL https://shop.example/runner-x.
 2. Load the `batch` object from Runner X in section 25, saved as a JSON file using **Import answers**, retaining the simulation label. Paste the public excerpt from section 25 and repeat the evidence review. Check that the page version comes from Confluence.
 3. Before confirming the issue, change the page status from PUBLIC_OK to DRAFT and save. A fresh read must stop the handoff. Restore the original row, reload and review it again. To test a new handoff, use a fresh test project to avoid the existing sample issue.
-4. If a page is unavailable, check installation, site, page ID and read access. If Jira requires additional fields, use the reviewed manual brief and fill out Jira's native form. If creation is uncertain, check Jira before making another attempt.
+4. If a page is unavailable, check site, page ID and access. For unsupported fields, preview first. Explicit manual export reserves this topic. On uncertainty choose **Check Jira** and ask a project administrator to reconcile. Do not create another issue.
 
-### Optional live checks
-
-If **Live check** is enabled, review the exact outgoing public question, country and language before consenting. Three fresh OpenAI API requests with web search are planned. Results may vary. Do not send names, contact details, credentials, confidential information or customer messages. A disabled or exhausted quota leaves sample and import available. No personal key is required.
 
 ### Cleanup
 
@@ -1173,7 +1173,7 @@ Internal recording plan for a verified release. The presenter can leave space fo
 | 0:55-1:25 | Expand 1/5, then the four misses. Open answers 01 and 05. | “Our brand appears twice. Our actual model appears once. Four answers mention another option without Runner X. Look at this answer. It talks about width. That gives us something specific to investigate.” |
 | 1:25-2:00 | Open the connected fact table and the website excerpt. | “Our product team has approved the Wide option in EU 42 for Indonesia at 799,000 rupiah. Here is the source and its version. The public page lists sizes and the price. Can you find a word about width?” |
 | 2:00-2:25 | Mark two relevant alternatives. Confirm fit and missing information. | “The marketer checks every requirement. We cannot see why the model chose another shoe. We can see that a customer reading this page would have a hard time answering a simple question.” |
-| 2:25-3:15 | Preview the task, revise the FAQ, approve and create one Jira issue. Open it. | “Our editor gets one precise request. Explain the Wide option beside the size selector. The brief includes the approved fact, where it came from and what to verify. The writer owns the wording. I'll confirm what will be shared and open the issue we just created.” |
+| 2:25-3:15 | Preview the task, select the FAQ template, approve and create one Jira issue. Open it. | “Our editor gets one precise request. Explain the Wide option beside the size selector. The brief includes the approved fact, where it came from and what to verify. The writer owns the wording. I'll confirm what will be shared and open the issue we just created.” |
 | 3:15-3:45 | Paste the revised excerpt and review it. Show COVERED. | “Now the page explains the option. We can close the information gap without creating another task. The earlier observation is still one out of five. A new test is a separate question.” |
 | 3:45-4:15 | Show Desk Eight with a different question and three imported answers. Change two answers to include Desk Eight and rerun. | “Here is a different product. Change the evidence and the decision changes too. This time no edit is suggested. GEO Discovery helps a marketing team decide when a page deserves work and when to leave it alone.” |
 
@@ -1189,4 +1189,4 @@ Internal recording plan for a verified release. The presenter can leave space fo
 
 **Evidence** · We use clearly labeled fictional examples for reproducibility. Mention counts describe the supplied observations. We make no claim that an edit causes a change in AI recommendations or sales.
 
-**Release review** · Only include optional live checks or bonus modules when the installed release actually supports them. Replace this paragraph with the final verified setup instructions or a link to them.
+**Release review** · Demonstrate only sample and import workflows supported by the verified build. Confirm media permissions and independent access.

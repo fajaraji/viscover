@@ -2,24 +2,35 @@
 
 ## Implementation plan
 
-**APPROVED · Autoplan gates 1 and 2.** A product marketer checks one model, market, buyer question and primary fact. The outcome is a justified edit, a request for evidence or closure without work. Measure editorial accuracy first. A low mention count cannot explain why the product was omitted.
+**APPROVED · Autoplan gates 1 and 2 plus external review amendments A–E.** A product marketer checks one model, market, buyer question and primary fact. The outcome is a justified edit, a request for evidence or closure without work. Measure editorial accuracy first. A low mention count cannot explain why the product was omitted.
 
 ### What governs the build
 
 - [English PRD](../../PRD.en.md) §§04–18 governs scope, data handling, decision order and acceptance. §§23–26 contain the backlog, contracts, sample data and expected results.
-- [Approved design](../designs/focused-guided-review.md) governs the review interaction. Replace the simultaneous comparison in §01 and source tabs in §11 with three steps. Keep the buyer question, model, market and sample, import or live label visible. Preserve access to original evidence by revisiting a step.
+- [Approved design](../designs/focused-guided-review.md) governs the guided steps. The approved amendments below clarify recovery, fact reminders and release scope.
 - The [wireframe](../designs/User-main-sketch-20261218-001624.html) illustrates navigation. Add the explicit insufficient evidence and uncertainty choices from the reviewed design. Never infer completion from moving forward.
 
 ### Delivery order and ownership
 
-A and B first record evidence and remaining hours. Target an internal demonstration on 20 December at 18:00 WIB, conditional on available capacity. The demo alone cannot clear release. Require GD-17, GD-18 and GD-20 before GD-19 submission.
+Adopt a reduced competition scope. Keep sample, independent JSON and card import, one Confluence source, guided decisions, real Jira handoff, history, page verification, comparable reruns and clean installation. Defer Live, its queue, billing and provider-only checks. Keep P1 deferred. Remove Live claims from the app, video, judge guide and submission. Record A11 provider cases as deferred, never passed. Keep input redaction, authorization, deletion and storage limits.
+
+The PRD's 57.5 hours less GD-12's four hours leaves 53.5 under the original estimates. Fable's revised rows sum to 2.5 + 4 + 4 + 3.5 + 4 + 1.5 = 19.5 per person. Compared with the report's assumed 36–48 hours, 39 hours leaves a three-hour deficit to nine hours of headroom before repricing recovery, testing and the longer Forge experiment. A 39-hour fit is unproven. Retaining Gate 2 means no assumption that the cheaper plan fits.
+
+| WIB checkpoint | Owner and required evidence | If missed |
+| --- | --- | --- |
+| Dec 19 or immediately at kickoff | Both record completed GD items, evidence, remaining hours and available hours by owner. A owns contracts, domain, UI and pure parsing fixtures. B owns trusted context, integration, storage and access. Confirm separate test tenant and accounts. | Reassign pure work. Record any deficit. No automatic site provisioning. |
+| Dec 20, 16:00 risk review and 18:00 demo | B proves ordinary-user reads and safe writes. A demonstrates a new import, READY, an evidence hold and a blocked duplicate with B. | If blocked or over four hours behind, prepare an internal sample/import demo. Preserve outstanding requirements and identify unavailable integrations. |
+| Dec 21, 12:30 feature freeze | Both stop feature work. Use the earlier of this cutoff and exhaustion of the time reserved for testing and submission. | Fix release blockers only. Do not count an internal demonstration as a release. |
+| Dec 21–22 | After separate release authorization, B rehearses clean installation. A records a verified English demo under five minutes. Require GD-17, GD-18 and GD-20 before GD-19. Target Dec 22, 18:00 WIB. | Withhold submission if required evidence is incomplete. |
+
+The local rules PDF §1 lists Dec 22 noon Pacific and judging through Feb 3, 2027 at 17:00 Pacific. These convert to Dec 23 at 03:00 and Feb 4 at 08:00 WIB. Recheck the [organizer rules](https://codegeist2026.devpost.com/rules) before submission. Keep access working through the full window, check media permissions and use staging for later changes.
 
 | Work | Builder A · UI and decisions | Builder B · Forge and integrations | Evidence to advance |
 | --- | --- | --- | --- |
 | GD-01–02 | Define §08 outcomes and A01 using §25 fixtures. | Set up a TypeScript Forge Jira project page, React Custom UI and a resolver for current capabilities. | Agree on the §24 result shape. Record the first real installation separately from fixture results. |
 | GD-03–06 | Build setup, two-input Check, editable sample, import, counts and citation inspection. | Validate project context, isolate stored runs, read one Confluence table as the user and capture version and expiry. | Editing an answer changes counts. A second product works. An unauthorized user cannot retrieve evidence. |
 | GD-07–10 | Implement the three review steps and editable brief preview. | Resolve supported Jira fields, check access again and reserve the issue scope before creating. | One explicit confirmation produces one visible issue. A stale fact blocks creation. |
-| GD-11–14 | Add history, page recheck, keyboard navigation and recoverable error states. | Connect opt-in live search after stale-source checks pass. Enforce cost limits and test failures. | Verify page changes independently of AI counts. Record the live decision and freeze scope. |
+| GD-11, 13–14 | History, recheck, keyboard navigation and recovery. | Exercise permissions, contention, deletion and two-project load. | Freeze features after the mandatory paths are demonstrated or at the cutoff, whichever comes first. |
 | GD-15–20 | Run the paired comparison, prepare the English demo and judge guide. | Rehearse clean installation and verify access with new inputs. | Record results by acceptance ID. Obtain separate release authorization before deployment, sharing or submission. |
 
 ### Review behavior
@@ -32,36 +43,62 @@ Start unanswered. Retain selections when revisiting an unchanged run. A new ques
 
 | First matching condition | Outcome |
 | --- | --- |
-| Invalid or leading question | INVALID_INPUT before a provider call |
+| Invalid or leading question | INVALID_INPUT before counting |
 | Fewer than three valid answers | NEED_MORE |
 | Model in at least half the answers or fewer than two misses | NO_SIGNAL |
-| Conflicting facts or contradictory public text | CONFLICT |
+| Different active approved statements for this key, topic and market | CONFLICT |
 | Missing fact, wrong market, unapproved, expired or changed source | VERIFY_FACT |
-| Any requirement fails | NOT_FIT |
+| Page contradicts the verified active fact | CONFLICT |
+| Confirmed failed requirement | NOT_FIT even before page capture |
 | Insufficient relevant misses, uncertain fit or incomplete page review | REVIEW |
 | Equivalent information present | COVERED |
-| All checks pass and the fact is missing | READY |
+| Verified fact omitted from reviewed page and all checks pass | READY |
 
 ### Integration boundaries
 
-Keep validation, matching, decisions and brief construction in shared domain modules. Forge resolvers derive access from trusted context. Apply §13 storage limits and §16 retention. Hide stale evidence on access loss. Only send the reviewed public question, language, country and fixed instructions to the live provider. Keep secrets, pasted content and internal facts in Forge.
+Keep validation, matching, decisions and brief construction in shared domain modules. Derive access from resolver context. Apply PRD §§13 and 16. No external provider in this build.
 
-Only READY opens the preview. Show the approved source, wording, placement, destination and audience. Before writing, reread permissions and source version. Use the §14 atomic reservation across users. Real imports and Live share one production reservation for the same installation, project, product key, market, canonical page and topic. Keep demos separate. Allow edits to the validated summary and approved wording options only. Construct facts and source references on the server. Exercise simultaneous clicks, stale versions and uncertain responses. On an ambiguous write, reconcile with Jira before retrying. Show links only to authorized viewers.
+Only READY opens preview. Show destination and audience. Bind confirmation to the exact server-built payload. Use the same reservation for real imports and future Live. Isolate demo data.
+
+### Shared contracts and guided review
+
+- **I-01** Follow PRD §05. Require HTTPS, reject credentials and any query delimiter with an explanation. Remove fragments and normalize host and default port. Preserve meaningful paths. For query-only variants request a stable page or mark unsupported. Never silently merge variants. Keep installation, project, shared product key, market, page, topic and demo boundary in reservation scope.
+- **I-02** Generate verified facts, counts, placement, source version and review criteria on the server. Allow a validated summary and choices from fixed templates filled with the exact approved statement. Include a verbatim fallback. No extra Confluence column. Align §§09, 24, 28 and the video with wording selection. Any edit invalidates confirmation.
+- **I-03, I-04, I-09** Define one versioned shared contract before GD-03/04. Step 1 records unanswered, insufficient, unsure or selected distinct attempt IDs. Step 2 has the reviewer confirm a nonempty list of requirements from the question. Assign stable IDs once per run, record fit and reason per ID and derive overall fit. Reject foreign or repeated IDs. Step 3 records coverage, text, capture time and override reason. Save early states without page data. Require text and time for a submitted coverage decision. Add capability, explicit manual handoff and reconciliation operations to §24 with server-derived ownership, expected revision and safe recovery errors.
+- **I-07** Restore New check, History and Products. Use real buttons, labeled controls, focus management and progress announcements. Show Answer 3 as a valid target mention outside the miss list. Add insufficient and unsure choices, page text/date and conditional override reason. Show a read-only approved fact above the page, with full evidence on demand. Test keyboard use at 360 px. Accept a numeric page ID or extract one from a trusted site URL without fetching arbitrary URLs. Offer template copy and a clearly marked lamp example. Keep independent import in the judge rehearsal.
+
+
+1. Keep INVALID_INPUT, NEED_MORE and NO_SIGNAL in order on finalized observations. **CE-5** When the target has no mentions and fewer than two tracked misses, display the actual comparator count and offer to review competitors. Avoid inferring untracked mentions.
+2. **I-08 / CE-1** Check access first. On denial hide evidence and block writes. For readable current data, compare only matching product, market and topic rows with PUBLIC_OK and inclusive UTC validity. Distinct active statements give CONFLICT. Flag an accompanying inactive draft without using it as evidence. Missing valid approval, changed version or malformed table gives VERIFY_FACT with a corrective action. Only a verified fact can conflict with public wording. Keep established conflicts above fit.
+3. **CE-2** A confirmed failed requirement allows NOT_FIT without collecting page text if no higher blocker applies. Unresolved relevance, fit or coverage gives REVIEW. Pending earlier checks stay provisional. Equivalent meaning gives COVERED. READY requires two qualifying distinct misses, all requirements met, valid evidence and confirmed missing wording. Require a reason for overriding a matched term.
+4. **CE-3, CE-4** Count mentions independently of sentiment. Require explicit human confirmation that each selected alternative is positively recommended and relevant. Reject repeated source observation IDs. Warn on normalized duplicate text and require confirmation of independent attempts under the same conditions. Distinct attempts can agree verbatim. This cannot establish the authenticity of pasted data.
+5. **CE-6, CE-7** Keep visible Markdown labels. Exclude URL destinations and bare domains, then normalize NFKC, case, punctuation and whitespace. Match bounded tokens once per entity per answer. Count a literal brand token within a model name, never infer an absent brand. Reject cross-entity collisions. Warn on short or generic aliases and show matched contexts.
+
+### Storage proof and safe recovery
+
+**I-05, I-06** Preview alone takes no lock. For unsupported required fields, explain the hold before explicit manual export. Acquire the same reservation as automatic creation before handing out the actionable brief. Keep manual work pending until reconciled. Users may supply a candidate issue key. Only a project administrator with current access may reconcile. Verify scope, reference and permissions. Reveal no inaccessible issue data. Independent manual submissions outside the app remain possible.
+
+The [KVS API](https://developer.atlassian.com/platform/forge/storage-reference/kvs-api/) documents first-writer protection and asynchronous expiry. [Standard transactions](https://developer.atlassian.com/platform/forge/storage-reference/kvs-transactions/) do not establish the required conditional transitions. Use a GD-02 experiment with [conditional entity transactions](https://developer.atlassian.com/platform/forge/storage-reference/entities-transactions/) for shared state. Keep ordinary private records in KVS. Prove the actual key layout and supported transaction operations before choosing the backend. If the experiment fails, block affected handoffs and re-estimate. Never simulate safe execution with an unconditional read followed by overwrite.
+
+Bind each preview to observed generation, permissions, source and exact payload. Claim atomically without active TTL. Recheck evidence and issue fields before sending. Permit one POST per generation. Preserve a non-sensitive reference in Jira. A known success records CREATED. A crash, timeout, ambiguous response or stranded worker keeps the scope held. A 60-second timer may prompt investigation only. [Jira search can lag](https://developer.atlassian.com/cloud/jira/platform/search-and-reconcile/). A negative search cannot release the hold. Require conclusive rejection or proven cancellation before dispatch and a terminated original attempt before retry. Otherwise keep UNKNOWN and allow authorized linking only.
+
+Keep Page updated separate from Jira CLOSED. Confirm the linked issue and completed Jira status with an authorized administrator. Require new evidence and review before another generation. Invalidate stale previews through closure, deletion, index expiry and recreation. Retain closed links at most 30 days. Scope paged history by installation, project and user. Enforce seven-day access expiry on reads and retain cleanup until deletion is proven.
 
 ### Validation and schedule
 
 - Reassess the §19 schedule from actual progress. This checkout contains planning artifacts. Forge, Jira, Confluence and live provider behavior still need evidence. Keep P1 work deferred.
 - By 20 December 2026, have both builders independently assess the same simulated Runner X counts with three variations. An approved Indonesian Wide option absent from the reviewed page yields READY, Singapore-only approval yields VERIFY_FACT, and existing equivalent copy yields COVERED. Target six correct decisions without coaching and zero incorrect briefs.
 - Run all §26 guard cases and record zero false READY results. Follow §17 with Runner X and Desk Eight in opposite orders. Record setup time, help, decision time and provider wait separately. Each builder should reach sample preview within three minutes.
-- Require a real clean install, independent import, version change, denied access and duplicate prevention for the corresponding §18 checks. If Live cannot be verified by 20 December, disable it, document GD-12 as deferred and demonstrate import. Treat simulation, internal usability and live verification as separate results.
+- **GD-02/06/08** Verify Jira project context, user-scoped Confluence reads, required scopes and compatibility on actual sites. Check project-specific browse/create permissions, paginated issue types and required fields, and request durations under slow reads. Revalidate on write. Use a non-executing storage parser with external entity resolution disabled. Test the seven columns, heading, nested text, entities, dates, status macros, version changes, malformed or multiple tables and noncurrent pages. Require actionable row/column errors.
+- **GD-14** Keep all 29 reference cases plus CE-1–8. Cover invalid URLs, unsafe text, oversized imports, access loss, concurrent users, manual versus automatic races, interrupted writes, hidden issues, delayed visibility, two reconcilers, stale generations, expiry and deletion. Keep ten sessions across two projects for active paths. Defer queue, midnight quota and paid retry cases with Live. Before any future provider rollout, verify consent, retention, real citations, budgets, attempt admission and redelivery without double charging.
+- **GD-15/18** Keep the six internal decisions, three-minute installed preview target and a timed blocked decision. Separately record a cold install via the sharing link on a second site with admin and ordinary member roles. Demonstrate Jira-only sample, independent import, connected approval revocation, one real task, duplicate prevention, recheck and deletion. Record commit, environment, result and sanitized evidence. No runtime pass is claimed here.
 - After the hackathon, observe 3–5 marketers reviewing recent work. Measure editor acceptance, rework and time spent maintaining facts.
 
 
 <!-- autoplan-accepted:ceo -->
-- Inventory remaining work against capacity and retain release checks. Record manual and guided costs separately from optional live collection.
-- Apply these corrections to the summary above. A05 routes missing facts to VERIFY_FACT. Alias-only changes reuse the original answers, recompute counts and reset review. A new question or market needs new answers. READY requires an approved Indonesian claim absent from the reviewed excerpt after every other check passes. Record reasons and requests for help and revise missed blockers before expanding.
-- A owns 29 hours and B 28.5 per §23, each with 10–14 hours on Dec 20–21. On Dec 19 subtract evidenced work and add actual partial-day availability per owner. Target Dec 20 18:00 WIB for an internal demo of GD-01–10. If blocked, show the sample internally and record missing integrations. Complete GD-11–15 before release, test unsupported fields with manual fallback, duplicate events without extra billing, keyboard reruns and deletion plus late events (A10–13). Dec 21 target authorized GD-16, then GD-17/18. Dec 22 require GD-20 clearance before authorized GD-19 submission. Missing mandatory evidence means no release.
-- For every market use its own approved facts. Indonesia applies only to the Runner X example. The VERIFY_FACT row includes missing facts. A missing claim in that READY example means absent public wording with valid approval. GD-12 may be explicitly deferred under §§19 and 24.
+- Inventory completed work and remaining hours per owner. GD-12 is deferred. Keep all mandatory release checks.
+- Use market-specific approval. For Runner X the approved Indonesian width must be absent from the page to qualify for READY. Record reasons and requests for help.
+- Follow the checkpoints above. Require GD-17, GD-18 and GD-20 before GD-19. Withhold release if required checks fail.
 - Forecast demo and release separately. Time both a blocked decision and an edit with unseen variations and sealed reasons. Measure false holds, wrong briefs and help. Compare actual team workflows including approval maintenance.
 <!-- /autoplan-accepted:ceo -->
 
@@ -79,15 +116,15 @@ Only READY opens the preview. Show the approved source, wording, placement, dest
 <!-- /autoplan-accepted:dx -->
 
 <!-- autoplan-accepted:eng -->
-- Finalize attempts before evaluating signal. Reject empty requirements, duplicate or foreign IDs and blank page evidence. Bind server validation to current answers, facts, user choices, issue type and exact payload. Recheck permissions and approval before writing.
-- Use shared product key across profiles and canonical URL (normalize host, default port and fragment, preserve meaningful variant parameters). Proposed scope combines real imports with live, isolates demo. Build claims and public source fields on server, restrict edits to validated summary and approved wording options. Reject injected content.
+- Finalize attempts before evaluating signal. Reject empty requirements, duplicate or foreign IDs and blank page evidence when coverage is submitted. Bind server validation to current answers, facts, user choices, issue type and exact payload. Recheck permissions and approval before writing.
+- Use shared product key across profiles and canonical URL (normalize host, default port and fragment, reject credentials and query parameters). Production scope combines real imports with future Live, isolates demo. Build claims and public source fields on server, restrict edits to validated summary and approved wording options. Reject injected content.
 - Treat stranded PENDING like UNKNOWN. Keep shared reservation across TTL, crashes and run deletion. Authorized reconciliation links a confirmed issue or permits another reviewed attempt only after confirmed noncreation. A delayed empty search alone is inconclusive.
-- Require atomic quota admission, unique attempt claims and conditional results guarded by deletion markers. Reconcile abandoned capacity without replaying uncertain calls. Gate Live on race checks. Coalesce polls per run, stop at terminal or denied states, respect retry timing with jitter. Rehearse ten sessions with slow reads, 403 and 429, one outstanding poll per run per session.
+- Guard result writes against deletion. Coalesce status polls, stop on terminal or denied states, respect retry timing and bound reads per project.
 
-- GD-02 · Before UI polish, run two workers against Forge storage. Demonstrate conditional reservation transitions under interruption, competing reconcilers, quota admission and deletion. Keep affected writes disabled if atomicity is unproven.
+- GD-02 · Before UI polish, run two workers against Forge storage. Demonstrate conditional reservation transitions under interruption, competing reconcilers, and deletion. Keep affected writes disabled if atomicity is unproven.
 - GD-07 · Validate the original question against revised aliases before recounting. A newly leading question yields INVALID_INPUT without a provider call. Preserve the original snapshot. Denied access hides evidence and blocks writes. Missing facts yield VERIFY_FACT unless an established conflict takes priority. Malformed tables require correction.
 - GD-10 · Bind each preview to its observed reservation state and generation. Invalidate on closure, replacement or expiry. Match a non-sensitive handoff reference to a verified Jira issue and its scope. Require a definitive rejection or proof of cancellation before dispatch with the original worker terminated before retry. An empty search, missing permission or lost response leaves the hold locked. Check delayed visibility, deletion and stale previews across the 30-day index expiry.
-- GD-14 · Split the ten-session rehearsal over two projects sharing one installation. Exercise midnight UTC, abandoned slots and delayed events. Verify the installation limit, bounded reads, no duplicate charge and no resurrected runs.
+- GD-14 · Rehearse ten sessions across two projects with slow reads, 403, 429 and delayed events. Check bounded calls and no resurrected runs. Reserve billable retries and UTC quota tests for future GD-12.
 
 <!-- /autoplan-accepted:eng -->
 ### Approved recovery and concurrency requirements
@@ -100,23 +137,21 @@ Only READY opens the preview. Show the approved source, wording, placement, dest
 
 ## Review record
 
-### Capacity and value check
+### External review disposition
 
-On 19 December, A and B inventory completed GD items with evidence, owner and hours remaining. Compare each owner’s remaining estimates with actual availability through 22 December 18:00 WIB. If behind, protect the sample and independent import through real Confluence verification, controlled Jira creation, recheck and clean installation. Preserve all mandatory checks. Defer GD-12 under the existing fallback if unverified by the 20th. If the remaining work exceeds capacity, flag the submission at risk and withhold release until checks pass.
+The owner approved amendments A–E. All 15 findings are reconciled in the [decision register](../reviews/autoplan-reconciliation.md). The implementation section governs the build. Paired Autoplan blocks below preserve the review history.
 
-Use imported answers as the deterministic baseline. B records live collection time, failures and cost per valid answer on 20 December if enabled. A compares manual and guided time including setup and editor corrections. Report collection convenience separately from decision quality.
 
 <!-- autoplan-accepted:ceo -->
-- Inventory remaining work against capacity and retain release checks. Record manual and guided costs separately from optional live collection.
-- Apply these corrections to the summary above. A05 routes missing facts to VERIFY_FACT. Alias-only changes reuse the original answers, recompute counts and reset review. A new question or market needs new answers. READY requires an approved Indonesian claim absent from the reviewed excerpt after every other check passes. Record reasons and requests for help and revise missed blockers before expanding.
-- A owns 29 hours and B 28.5 per §23, each with 10–14 hours on Dec 20–21. On Dec 19 subtract evidenced work and add actual partial-day availability per owner. Target Dec 20 18:00 WIB for an internal demo of GD-01–10. If blocked, show the sample internally and record missing integrations. Complete GD-11–15 before release, test unsupported fields with manual fallback, duplicate events without extra billing, keyboard reruns and deletion plus late events (A10–13). Dec 21 target authorized GD-16, then GD-17/18. Dec 22 require GD-20 clearance before authorized GD-19 submission. Missing mandatory evidence means no release.
-- For every market use its own approved facts. Indonesia applies only to the Runner X example. The VERIFY_FACT row includes missing facts. A missing claim in that READY example means absent public wording with valid approval. GD-12 may be explicitly deferred under §§19 and 24.
+- Inventory completed work and remaining hours per owner. GD-12 is deferred. Keep all mandatory release checks.
+- Use market-specific approval. For Runner X the approved Indonesian width must be absent from the page to qualify for READY. Record reasons and requests for help.
+- Follow the checkpoints above. Require GD-17, GD-18 and GD-20 before GD-19. Withhold release if required checks fail.
 - Forecast demo and release separately. Time both a blocked decision and an edit with unseen variations and sealed reasons. Measure false holds, wrong briefs and help. Compare actual team workflows including approval maintenance.
 <!-- /autoplan-accepted:ceo -->
 
 **Gate 1 approved** · uc1a, d1a, d2a, p1b. Use checkpoints, share production duplicate protection, and limit edits to validated summaries and approved wording. Release depends on evidence.
 
-**External review pending — teammate using Fable 5.2 later.** Review the plan and approved design together. Check §08 precedence, evidence access, duplicate prevention and live claims. Record the reviewed commit, findings and disposition here when available. No external verdict has been received.
+**Review complete.** The external assessment is conditional on implementation evidence. No release approval was granted.
 
 ### CEO review
 
@@ -128,7 +163,6 @@ REALITY: surface-check finding Forge operations unverified PRD.en.md:359
 REALITY: binding-decisions pass Guided review selected docs/designs/focused-guided-review.md:19
 REALITY: numbers finding Estimated 29 A and 28.5 B PRD.en.md:557
 REALITY: deferred-asks pass No issue linked and P1 deferred PRD.en.md:116
-REALITY: pr-count pass Use default one pull request per wave without extra queue cost PRD.en.md:456
 
 REALITY: pr-count pass pr_count=1 default one PR per wave PRD.en.md:456
 
@@ -193,13 +227,13 @@ Seven native findings, five high. No external consensus. Existing assets are the
     Jira page -> resolver (context + permissions) -> domain rules -> scoped storage
                       | -> user-authorized Confluence read -> validated preview
                       | -> shared reservation -> Jira write -> reconciliation
-                      + -> quota and attempt claim -> public search -> guarded result
+                      + -> private sample and import history
 
 Use one decision.ts for all sources and one canonicalizer in store.ts. UI supplies choices only. Keep the provider outside the decision module. Avoid per-answer Confluence reads. Bound history and payloads by §13 and §16. Record operation, latency, attempt state and trace without source text.
 
 #### Test plan and failure registry
 
-    Fixtures -> domain A01–08 -> UI A12 -> Forge A09–10, A13 -> optional live A11
+    Fixtures -> domain A01–08 -> UI A12 -> Forge A09–10, A13
 
 | Owner / layer | Inject | Required evidence |
 | --- | --- | --- |
@@ -207,11 +241,11 @@ Use one decision.ts for all sources and one canonicalizer in store.ts. UI suppli
 | A · A05–08 | All §26 cases plus conflict with missing approval, empty requirements, negative quotes and equivalent copy | First matching result, no false READY. Use lamp to exclude hardcoding. |
 | B · A09 | Switch project, forge owner, revoke between preview and click | No data disclosure or write. Invalidate preview. |
 | B · A10 | Concurrent profiles, stale review, crash before and after POST and on save | At most one issue, persistent hold on ambiguity. No blind retry. |
-| B · A11 | Ten simultaneous starts, duplicate event, cancellation, midnight UTC, timeout | No excess spend or replay. Verify citations and failures against a live permitted request separately. |
+| B · A11 deferred | Provider limits, retries and billing | Require separate evidence before any future Live activation. |
 | A · A12 | Keyboard at 360 px, old preview after alias change, changed question, blocked closure | Focus, no stale decisions, readable reason, valid incomparable labels. |
 | B · A13 | Delete during final write, read after seven days, clean external install | No resurrection. Independent import and judge sample available. |
 
-All cases pending. Record build, environment, case, expected and actual, elapsed time and sanitized receipt per §26. On failure disable the affected write or Live path and preserve reservations. Rehearse rollback with prior compatible UI and retained server guards before sharing.
+Active cases are unverified. Record build, environment, case, expected and actual result, elapsed time and sanitized receipt per §26. Block affected writes and preserve reservations on failure. Rehearse rollback before sharing.
 
 REALITY: premise-table finding No installed app evidence PRD.en.md:7
 REALITY: already-done pass Existing design and fixtures only PRD.en.md:819
@@ -223,15 +257,15 @@ REALITY: pr-count pass pr_count=1 default one PR per wave PRD.en.md:456
 
 
 <!-- autoplan-accepted:eng -->
-- Finalize attempts before evaluating signal. Reject empty requirements, duplicate or foreign IDs and blank page evidence. Bind server validation to current answers, facts, user choices, issue type and exact payload. Recheck permissions and approval before writing.
-- Use shared product key across profiles and canonical URL (normalize host, default port and fragment, preserve meaningful variant parameters). Proposed scope combines real imports with live, isolates demo. Build claims and public source fields on server, restrict edits to validated summary and approved wording options. Reject injected content.
+- Finalize attempts before evaluating signal. Reject empty requirements, duplicate or foreign IDs and blank page evidence when coverage is submitted. Bind server validation to current answers, facts, user choices, issue type and exact payload. Recheck permissions and approval before writing.
+- Use shared product key across profiles and canonical URL (normalize host, default port and fragment, reject credentials and query parameters). Production scope combines real imports with future Live, isolates demo. Build claims and public source fields on server, restrict edits to validated summary and approved wording options. Reject injected content.
 - Treat stranded PENDING like UNKNOWN. Keep shared reservation across TTL, crashes and run deletion. Authorized reconciliation links a confirmed issue or permits another reviewed attempt only after confirmed noncreation. A delayed empty search alone is inconclusive.
-- Require atomic quota admission, unique attempt claims and conditional results guarded by deletion markers. Reconcile abandoned capacity without replaying uncertain calls. Gate Live on race checks. Coalesce polls per run, stop at terminal or denied states, respect retry timing with jitter. Rehearse ten sessions with slow reads, 403 and 429, one outstanding poll per run per session.
+- Guard result writes against deletion. Coalesce status polls, stop on terminal or denied states, respect retry timing and bound reads per project.
 
-- GD-02 · Before UI polish, run two workers against Forge storage. Demonstrate conditional reservation transitions under interruption, competing reconcilers, quota admission and deletion. Keep affected writes disabled if atomicity is unproven.
+- GD-02 · Before UI polish, run two workers against Forge storage. Demonstrate conditional reservation transitions under interruption, competing reconcilers, and deletion. Keep affected writes disabled if atomicity is unproven.
 - GD-07 · Validate the original question against revised aliases before recounting. A newly leading question yields INVALID_INPUT without a provider call. Preserve the original snapshot. Denied access hides evidence and blocks writes. Missing facts yield VERIFY_FACT unless an established conflict takes priority. Malformed tables require correction.
 - GD-10 · Bind each preview to its observed reservation state and generation. Invalidate on closure, replacement or expiry. Match a non-sensitive handoff reference to a verified Jira issue and its scope. Require a definitive rejection or proof of cancellation before dispatch with the original worker terminated before retry. An empty search, missing permission or lost response leaves the hold locked. Check delayed visibility, deletion and stale previews across the 30-day index expiry.
-- GD-14 · Split the ten-session rehearsal over two projects sharing one installation. Exercise midnight UTC, abandoned slots and delayed events. Verify the installation limit, bounded reads, no duplicate charge and no resurrected runs.
+- GD-14 · Rehearse ten sessions across two projects with slow reads, 403, 429 and delayed events. Check bounded calls and no resurrected runs. Reserve billable retries and UTC quota tests for future GD-12.
 
 <!-- /autoplan-accepted:eng -->
 
@@ -252,7 +286,7 @@ REALITY: pr-count pass pr_count=1 default one PR per wave PRD.en.md:456
 | DX | 8 including ambiguous payloads | Deferred | N/A |
 | Engineering | 7 including crash recovery | Deferred | N/A |
 
-No implementation results are implied. One model family participated. Reassess product fit after 3–5 interviews before adding monitoring or more providers.
+Native review scores above predate the independent review. Neither review verifies integrations.
 
 ### Engineering recheck after gate 1
 
