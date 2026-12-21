@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { duplicateAttempts, normalizePublicUrl, parseImport, prepareImportedRun, validateProduct, validateQuestion } from '../src/shared/gd03-input.ts';
-import type { Product } from '../src/shared/contracts.ts';
+import { duplicateAttempts, normalizePublicUrl, parseImport, prepareImportedRun, validateProduct, validateQuestion } from '../../src/shared/gd03-input.ts';
+import type { Product } from '../../src/shared/contracts.ts';
 
 const product: Product = { productKey: 'L1', brand: { name: 'North Light', aliases: [] }, model: { name: 'Lamp One', aliases: ['L-One'] }, rivals: [{ name: 'Other Lamp', aliases: [], type: 'MODEL' }], market: 'GB', locale: 'en', topic: 'Brightness', publicUrl: 'https://example.test/lamp' };
 const question = 'What lighting is suitable for a small desk?';

@@ -55,7 +55,7 @@
 ## 3. Non-Blocking Follow-Up Items Noted by Auditor
 
 1. **`src/ui/app.tsx` (`TRUSTED_CONFLUENCE_ORIGIN`):** Currently hardcoded to `'https://viscover.atlassian.net'`. When wiring live Forge resolvers, supply the trusted site origin from server context so `Extract page ID` works on another site if ever installed externally.
-2. **`docs/plans/gd02-handoff.md:3`:** Synchronized to state `viscover.atlassian.net` is currently the only available site under `S-01` and that `D-Alt` supersedes the KVS-completion blocker locally.
+2. **`docs/handoffs/gd02-handoff.md:3`:** Synchronized to state `viscover.atlassian.net` is currently the only available site under `S-01` and that `D-Alt` supersedes the KVS-completion blocker locally.
 3. **Untested assistive technologies:** Screen readers (NVDA, JAWS, VoiceOver, TalkBack), OS high-contrast/forced-colors themes, 200%–400% zoom, and physical touch-only mobile devices remain unverified.
 
 ---

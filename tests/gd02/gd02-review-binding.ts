@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import { observedWorker } from '../src/backend/gd02/observed-worker.ts';
-import { reviewTransports } from '../src/backend/gd02/review-transport.ts';
-import { candidateWorker } from '../src/backend/gd02/candidate-binding.ts';
-import type { WorkerCommand } from '../src/backend/gd02/worker-endpoint.ts';
+import { observedWorker } from '../../src/backend/gd02/observed-worker.ts';
+import { reviewTransports } from '../../src/backend/gd02/review-transport.ts';
+import { candidateWorker } from '../../src/backend/gd02/candidate-binding.ts';
+import type { WorkerCommand } from '../../src/backend/gd02/worker-endpoint.ts';
 
 const context = { accountId: 'private-account', cloudId: 'private-site' };
 const command: WorkerCommand = { nonce: 'abcdefgh', worker: 'worker-a', action: 'create' };

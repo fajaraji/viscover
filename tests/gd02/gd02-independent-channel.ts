@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { attachWorker, createCoordinator, type ChannelPort } from '../src/ui/gd02-independent-channel.ts';
-import type { WorkerCommand } from '../src/backend/gd02/worker-endpoint.ts';
+import { attachWorker, createCoordinator, type ChannelPort } from '../../src/ui/gd02-independent-channel.ts';
+import type { WorkerCommand } from '../../src/backend/gd02/worker-endpoint.ts';
 
 // In-process message bus tests protocol behavior only; it is not evidence of separate Forge execution.
 const subscribers = new Set<(message: unknown) => void>();

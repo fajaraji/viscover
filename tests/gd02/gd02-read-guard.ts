@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import { loadReadPolicy, inspectGuarded } from '../src/backend/gd02/read-guard.ts';
-import { trustedResolverContext } from '../src/backend/gd02/trusted-context.ts';
-import type { IntegrationPort } from '../src/backend/gd02/integration.ts';
+import { loadReadPolicy, inspectGuarded } from '../../src/backend/gd02/read-guard.ts';
+import { trustedResolverContext } from '../../src/backend/gd02/trusted-context.ts';
+import type { IntegrationPort } from '../../src/backend/gd02/integration.ts';
 
 const config = { GD02_READ_ENABLED: 'true', GD02_CLOUD_ID: 'cloud', GD02_INSTALL_CONTEXT: 'install', GD02_INSTALLATION_ID: 'installation', GD02_PROJECT_ID: '123', GD02_ENVIRONMENT_ID: 'env', GD02_ADMIN_ACCOUNT_ID: 'admin', GD02_READER_ACCOUNT_ID: 'reader', GD02_CONFLUENCE_PAGE_ID: '42' };
 assert.equal(loadReadPolicy({}), null);

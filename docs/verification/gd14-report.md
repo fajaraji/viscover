@@ -17,7 +17,7 @@
 
 | Command | Environment | Result | Details |
 | --- | --- | --- | --- |
-| `npm test` (includes `posttest` → `npm run test:workflow`) | Windows, Node `v26.15.1`, npm `12.0.1` | **PASS** (`TEST_EXIT=0`) | Passed: `gd01.ts`, `gd02.ts`, `gd02-bridge-contract.ts`, `gd02-integration.ts`, `gd02-real-sdk.ts`, `gd02-review-binding.ts`, `gd02-read-guard.ts`, `gd02-storage-timing.ts`, `gd02-independent-channel.ts`, `gd02-workers.mjs`, `gd03-input.ts`, `gd03-ui.mjs`, `gd04-local.ts`, `mentions.ts`, `facts.ts`, `decision.ts`, `session.ts`, `preview.ts`, `reservations.ts`, `service.ts`, `gd06-adapter.ts`, `gd14-integrated.ts`, `gd10-forge-adapter.ts` (`D-Alt` verified locally via `node tests/gd10-forge-adapter.ts`). Note: Forge/storage/handoff tests use local doubles and mock transport only; live Forge wiring remains disabled. |
+| `npm test` (includes `posttest` → `npm run test:workflow`) | Windows, Node `v26.15.1`, npm `12.0.1` | **PASS** (`TEST_EXIT=0`) | Passed: `gd01.ts`, `gd02.ts`, `gd02-bridge-contract.ts`, `gd02-integration.ts`, `gd02-real-sdk.ts`, `gd02-review-binding.ts`, `gd02-read-guard.ts`, `gd02-storage-timing.ts`, `gd02-independent-channel.ts`, `gd02-workers.mjs`, `gd03-input.ts`, `gd03-ui.mjs`, `gd04-local.ts`, `mentions.ts`, `facts.ts`, `decision.ts`, `session.ts`, `preview.ts`, `reservations.ts`, `service.ts`, `gd06-adapter.ts`, `gd14-integrated.ts`, `gd10-forge-adapter.ts` (`D-Alt` verified locally via `node tests/integration/gd10-forge-adapter.ts`). Note: Forge/storage/handoff tests use local doubles and mock transport only; live Forge wiring remains disabled. |
 | `npm run build` (`tsc --noEmit && tsc -p tsconfig.forge.json && vite build`) | Windows, Node `v26.15.1`, npm `12.0.1` | **PASS** (`BUILD_EXIT=0`) | `dist/index.html` `0.35 kB`, `dist/assets/index-DFgSPWWj.css` `6.46 kB`, `dist/assets/index-C62QJpMZ.js` `220.83 kB` (built in `133ms`). |
 | `forge lint --non-interactive --approve MAJOR_VERSION_RULE` | Windows, outside sandbox (Forge CLI reads `%APPDATA%\@forge\cli-nodejs\Config\config.json`) | **PASS** (exit `0`) | `No issues found.` |
 | Live browser QA via `browseros-neo` (`http://127.0.0.1:4173/`) | `browseros-neo` (`1280×800`, `360×800`, keyboard-only) | **PASS** | 0 console errors / 0 uncaught page errors; all 8 mobile `360×800` views `scrollWidth === innerWidth === 360`; native `Tab` focus rings (`3px solid`) and `Escape` restore on inline delete verified. Screen readers, high-contrast/forced-colors, 200%–400% zoom, and touch-only devices remain untested. See [gd13-accessibility-report.md](gd13-accessibility-report.md). |
@@ -28,7 +28,7 @@ No `git commit`, `git push`, `forge deploy`, `forge install`, Jira issue creatio
 
 ## 2. Production Fail-Closed Guardrails
 
-Verified directly in source and automated by [gd14-integrated.ts](../../tests/gd14-integrated.ts):
+Verified directly in source and automated by [gd14-integrated.ts](../../tests/integration/gd14-integrated.ts):
 
 - [src/backend/index.ts](../../src/backend/index.ts): Registers **`getCapabilities` only**. Does not register `createIssue`, `reserveManualHandoff`, `reconcileHandoff`, or `LocalRunService`.
 - [src/backend/capabilities.ts](../../src/backend/capabilities.ts): Returns `canRead: false`, `canCreate: false`, `canReconcile: false`, `confluenceAvailable: false`, `handoffEnabled: false`.
@@ -38,7 +38,7 @@ Verified directly in source and automated by [gd14-integrated.ts](../../tests/gd
 
 ## 3. Acceptance Matrix (`A01–A13`) by Environment
 
-Columns are strictly separated so local doubles are never conflated with browser, live Forge, or clean second-site evidence. Live Forge cells carry forward **only** verified read/metadata/isolated-storage evidence recorded in [gd02-handoff.md](gd02-handoff.md).
+Columns are strictly separated so local doubles are never conflated with browser, live Forge, or clean second-site evidence. Live Forge cells carry forward **only** verified read/metadata/isolated-storage evidence recorded in [gd02-handoff.md](../handoffs/gd02-handoff.md).
 
 | ID | Condition | Local Fixtures / Domain | Local Service Doubles | Local Chrome Browser | Live Forge (`viscover.atlassian.net`) | Clean Second Site |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -62,7 +62,7 @@ Columns are strictly separated so local doubles are never conflated with browser
 
 Executed through `npm test` (`TEST_EXIT=0`):
 
-1. **29 Reference Scenarios (`REF-01..REF-29`)**: All 29 scenarios loaded from [reference-scenario-inputs.json](../../tests/fixtures/reference-scenario-inputs.json) executed through `countMentions`, `checkPage`, and `decide` in `tests/decision.ts` and `tests/gd14-integrated.ts`, covering all 9 outcomes (`INVALID_INPUT`, `NEED_MORE`, `NO_SIGNAL`, `CONFLICT`, `VERIFY_FACT`, `NOT_FIT`, `REVIEW`, `COVERED`, `READY`).
+1. **29 Reference Scenarios (`REF-01..REF-29`)**: All 29 scenarios loaded from [reference-scenario-inputs.json](../../tests/fixtures/reference-scenario-inputs.json) executed through `countMentions`, `checkPage`, and `decide` in `tests/domain/decision.ts` and `tests/integration/gd14-integrated.ts`, covering all 9 outcomes (`INVALID_INPUT`, `NEED_MORE`, `NO_SIGNAL`, `CONFLICT`, `VERIFY_FACT`, `NOT_FIT`, `REVIEW`, `COVERED`, `READY`).
 2. **`CE-1..CE-8` Clarifications**:
    - `CE-1` (conflicting active rows → `CONFLICT`): `gd06-adapter.ts`, `gd14-integrated.ts`
    - `CE-2` (draft warning alongside active row → `VALID_WITH_DRAFT_WARNING`; requirement fit / review precedence): `gd06-adapter.ts`, `decision.ts`, `gd14-integrated.ts`
@@ -82,7 +82,7 @@ Executed through `npm test` (`TEST_EXIT=0`):
    - Run deletion during an in-flight write preserves the shared hold and prevents resurrection after late completion.
    - Failed cleanup retry persists (`{ pending: 1 }` → `{ pending: 0 }`).
    - 7-day read expiry hides expired runs; 30-day closed index expiry cleans closed entries.
-7. **GD-02 & `D-Alt` Local Suites**: `gd02.ts`, `gd02-bridge-contract.ts`, `gd02-integration.ts`, `gd02-real-sdk.ts`, `gd02-review-binding.ts`, `gd02-read-guard.ts`, `gd02-storage-timing.ts`, `gd02-independent-channel.ts`, `gd02-workers.mjs`, and `gd10-forge-adapter.ts` (`src/backend/gd10/forge-reservation.ts` — Amendment `D-Alt`) all passed using local doubles/mocks. `D-Alt` enforces strict conditional custom-entity transactions, no active TTL, `FORGE_HARD_INVOCATION_CEILING_MS = 30_000`, 5-condition `ADMIN_VERIFIED_NONCREATION` release (`EMPTY_SEARCH` rejected), fail-closed `PENDING` on post-dispatch failure, and 30-day closed retention requiring fresh `evidenceHash` + `reviewHash` to reopen. See [gd02-handoff.md](gd02-handoff.md) for live Forge evidence limits.
+7. **GD-02 & `D-Alt` Local Suites**: `gd02.ts`, `gd02-bridge-contract.ts`, `gd02-integration.ts`, `gd02-real-sdk.ts`, `gd02-review-binding.ts`, `gd02-read-guard.ts`, `gd02-storage-timing.ts`, `gd02-independent-channel.ts`, `gd02-workers.mjs`, and `gd10-forge-adapter.ts` (`src/backend/gd10/forge-reservation.ts` — Amendment `D-Alt`) all passed using local doubles/mocks. `D-Alt` enforces strict conditional custom-entity transactions, no active TTL, `FORGE_HARD_INVOCATION_CEILING_MS = 30_000`, 5-condition `ADMIN_VERIFIED_NONCREATION` release (`EMPTY_SEARCH` rejected), fail-closed `PENDING` on post-dispatch failure, and 30-day closed retention requiring fresh `evidenceHash` + `reviewHash` to reopen. See [gd02-handoff.md](../handoffs/gd02-handoff.md) for live Forge evidence limits.
 
 ---
 
@@ -91,7 +91,7 @@ Executed through `npm test` (`TEST_EXIT=0`):
 | Blocker | Affected Gates / IDs | Owner | Required Unblock Action |
 | --- | --- | --- | --- |
 | **GD-13 browser QA (`1280×800`, `360×800`, keyboard-only)** | `GD-13`, `A12` | Builder A | **Resolved (`PASS` via `browseros-neo`).** Screen readers, forced-colors/high-contrast, 200%–400% zoom, and physical touch-only mobile remain untested. See [gd13-accessibility-report.md](gd13-accessibility-report.md). |
-| **Live `D-Alt` wiring, frozen commit & deploy authorization** | `GD-10`, `GD-14`, `GD-16`, `A01–A10`, `A12–A13` | Builder B & Project Owner | Amendment `D-Alt` is approved and locally verified (`tests/gd10-forge-adapter.ts`), superseding the in-flight KVS completion blocker. Still requires explicit authorization for live resolver wiring, `write:jira-work`, `forge deploy -e production`, external sharing, and live Jira writes on a frozen candidate commit. |
+| **Live `D-Alt` wiring, frozen commit & deploy authorization** | `GD-10`, `GD-14`, `GD-16`, `A01–A10`, `A12–A13` | Builder B & Project Owner | Amendment `D-Alt` is approved and locally verified (`tests/integration/gd10-forge-adapter.ts`), superseding the in-flight KVS completion blocker. Still requires explicit authorization for live resolver wiring, `write:jira-work`, `forge deploy -e production`, external sharing, and live Jira writes on a frozen candidate commit. |
 | **Two distinct real human participants** | `GD-15` | Builder A (`P1` = Owner / Builder A, `P2` = Fajar; email omitted) | Run [gd15-packets.md](gd15-packets.md) without coaching and record genuine observations in [gd15-observations.csv](gd15-observations.csv) (currently strictly `NOT_RUN`). |
 | **Recorded English demo video (< 5 min) with live footage** | `GD-17`, `GD-20` | Builder A | Rehearse on the verified installed candidate, capture missing connected Confluence and live Jira footage, verify captions/audio/rights/redaction, and confirm playback from a separate account. |
 | **Disposable-project rehearsal (`S-01`) & residual risk** | `GD-18`, `A13`, `GD-20` | Builder B | Under owner-approved Scope Exception `S-01`, rehearse fresh-project install in a disposable Jira project on `viscover.atlassian.net` with authorized admin and ordinary-member accounts. **Residual risk:** external second-tenant cold install from the outside-team distribution link remains untested. |
@@ -101,8 +101,8 @@ Executed through `npm test` (`TEST_EXIT=0`):
 
 ## 6. Related Evidence Files
 
-- [gd02-handoff.md](gd02-handoff.md) — Live Forge read/metadata/isolated-storage evidence and remaining KVS blocker.
-- [gd02-platform-evidence-request.md](gd02-platform-evidence-request.md) — Unsent support questions on KVS timeout completion.
+- [gd02-handoff.md](../handoffs/gd02-handoff.md) — Live Forge read/metadata/isolated-storage evidence and remaining KVS blocker.
+- [gd02-platform-evidence-request.md](../handoffs/gd02-platform-evidence-request.md) — Unsent support questions on KVS timeout completion.
 - [gd13-accessibility-report.md](gd13-accessibility-report.md) — SSR smoke checks and blocked Chrome DevTools QA.
 - [gd15-18-local.md](gd15-18-local.md) — Rehearsal runbook, GD-16 rollback procedure, GD-17 judge guide, and GD-18 blocked status.
 - [gd15-packets.md](gd15-packets.md) — Ready-to-facilitate GD-15 participant packets and sealed facilitator key.

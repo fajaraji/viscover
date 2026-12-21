@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { withStorageTiming } from '../src/backend/gd02/storage-timing.ts';
-import type { ConditionalStore, RecordState } from '../src/backend/gd02/experiment.ts';
+import { withStorageTiming } from '../../src/backend/gd02/storage-timing.ts';
+import type { ConditionalStore, RecordState } from '../../src/backend/gd02/experiment.ts';
 
 const state: RecordState = { revision: 1, state: 'HELD', owner: 'worker-a' };
 const privateKey = 'private-key';

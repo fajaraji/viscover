@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { fetchApprovedFact, hashFact } from '../src/backend/gd06/confluence.ts';
-import type { FactPage, FactRow } from '../src/domain/facts.ts';
+import { fetchApprovedFact, hashFact } from '../../src/backend/gd06/confluence.ts';
+import type { FactPage, FactRow } from '../../src/domain/facts.ts';
 
-const fixture = (name: string) => readFileSync(new URL('./fixtures/' + name, import.meta.url), 'utf8');
+const fixture = (name: string) => readFileSync(new URL('../fixtures/' + name, import.meta.url), 'utf8');
 const origin = 'https://viscover.atlassian.net';
 const today = '2026-12-17';
 const baseRequest = {

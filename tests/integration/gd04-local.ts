@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import { LocalPrivateStore } from '../src/backend/gd04/local-store.ts';
-import type { Product } from '../src/shared/contracts.ts';
-import { authorizeTrustedScope } from '../src/backend/gd04/trusted-scope.ts';
+import { LocalPrivateStore } from '../../src/backend/gd04/local-store.ts';
+import type { Product } from '../../src/shared/contracts.ts';
+import { authorizeTrustedScope } from '../../src/backend/gd04/trusted-scope.ts';
 
 let now = 1_800_000_000_000, allowed = true;
 const store = new LocalPrivateStore(() => allowed, () => now);

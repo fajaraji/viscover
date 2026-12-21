@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import { handler } from '../src/backend/index.ts';
-import { invoke } from './mock-bridge.ts';
-import type { Capabilities, Result } from '../src/shared/contracts.ts';
+import { handler } from '../../src/backend/index.ts';
+import { invoke } from '../integration/mock-bridge.ts';
+import type { Capabilities, Result } from '../../src/shared/contracts.ts';
 
 const local = invoke('getCapabilities', {});
 const resolver = await handler({ call: { functionKey: 'getCapabilities', payload: {} }, context: {} }) as Result<Capabilities>;

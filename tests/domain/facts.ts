@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { checkPage, parseFactTable, resolvePageId, sampleFact, type FactRow } from '../src/domain/facts.ts';
+import { checkPage, parseFactTable, resolvePageId, sampleFact, type FactRow } from '../../src/domain/facts.ts';
 
-const fixture = (name: string) => readFileSync(new URL('./fixtures/' + name, import.meta.url), 'utf8');
+const fixture = (name: string) => readFileSync(new URL('../fixtures/' + name, import.meta.url), 'utf8');
 const requested = { productKey: 'RX42', topic: 'Wide fit', market: 'ID', pageId: '123' };
 const storage = fixture('confluence-product-facts.xml');
 const page = { id: '123', version: 3, status: 'current', storage };

@@ -1,4 +1,4 @@
-import { getCapabilities } from '../src/backend/capabilities.ts';
+import { getCapabilities } from '../../src/backend/capabilities.ts';
 import assert from 'node:assert/strict';
 
 const result = getCapabilities();

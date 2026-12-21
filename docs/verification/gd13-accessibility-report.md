@@ -7,11 +7,11 @@
 
 ## What Was Verified Locally
 
-1. **SSR & Automated Smoke (`tests/gd03-ui.mjs`) — PASS**
-   - Command: `node tests/gd03-ui.mjs` (also executed inside `npm test`, exit `0`).
+1. **SSR & Automated Smoke (`tests/ui/gd03-ui.mjs`) — PASS**
+   - Command: `node tests/ui/gd03-ui.mjs` (also executed inside `npm test`, exit `0`).
    - Verified rendered initial markup contains: `Skip to main content`, `Main navigation` landmark, `New check`, `History`, `Products`, `Buyer question`, `JSON import`, `Answer cards`, 3-answer template copy controls, `simulated`, and `handoffs are disabled`, with zero uncaught errors and no fabricated `Prepared answers`.
-2. **Session & Source-Change Logic (`tests/session.ts`) — PASS**
-   - Command: `node tests/session.ts` (inside `npm test`, exit `0`).
+2. **Session & Source-Change Logic (`tests/ui/session.ts`) — PASS**
+   - Command: `node tests/ui/session.ts` (inside `npm test`, exit `0`).
    - Verified requirement invalidation, `PageForm` reset boundaries via state model, `deriveAliases` (CE-8) preserving original run and `expiresAt` while rejecting leading aliases, and real Confluence storage fixtures (`draft`, `expired`, `conflict`, `malformed`, `denied` hiding statement/terms/factHash).
 3. **Production Build & Static Checks (`npm run build`) — PASS**
    - Command: `tsc --noEmit && tsc -p tsconfig.forge.json && vite build` (exit `0`).

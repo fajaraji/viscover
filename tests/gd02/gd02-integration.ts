@@ -1,16 +1,16 @@
 import assert from 'node:assert/strict';
-import { inspectIntegration, type IntegrationPort } from '../src/backend/gd02/integration.ts';
-import { runExperiment, type ConditionalStore, type RecordState } from '../src/backend/gd02/experiment.ts';
-import { forgeExperimentStore } from '../src/backend/gd02/forge-store.ts';
-import { forgeIntegrationPort } from '../src/backend/gd02/forge-integration.ts';
-import { authorizeExperiment } from '../src/backend/gd02/authorization.ts';
-import { wireForgeSdk } from '../src/backend/gd02/sdk-wiring.ts';
-import { runWorkerCommand } from '../src/backend/gd02/worker-endpoint.ts';
-import { createGd02Handlers } from '../src/backend/gd02/handlers.ts';
-import { loadExperimentPolicy } from '../src/backend/gd02/server-policy.ts';
-import { verifyTwoInvocations, type Invocation } from '../src/backend/gd02/two-invocation-driver.ts';
-import { runHeldTimeoutProbe, runTimeoutProbe } from '../src/backend/gd02/timeout-probe.ts';
-import { reconcileHeldProbe } from '../src/backend/gd02/held-recovery.ts';
+import { inspectIntegration, type IntegrationPort } from '../../src/backend/gd02/integration.ts';
+import { runExperiment, type ConditionalStore, type RecordState } from '../../src/backend/gd02/experiment.ts';
+import { forgeExperimentStore } from '../../src/backend/gd02/forge-store.ts';
+import { forgeIntegrationPort } from '../../src/backend/gd02/forge-integration.ts';
+import { authorizeExperiment } from '../../src/backend/gd02/authorization.ts';
+import { wireForgeSdk } from '../../src/backend/gd02/sdk-wiring.ts';
+import { runWorkerCommand } from '../../src/backend/gd02/worker-endpoint.ts';
+import { createGd02Handlers } from '../../src/backend/gd02/handlers.ts';
+import { loadExperimentPolicy } from '../../src/backend/gd02/server-policy.ts';
+import { verifyTwoInvocations, type Invocation } from '../../src/backend/gd02/two-invocation-driver.ts';
+import { runHeldTimeoutProbe, runTimeoutProbe } from '../../src/backend/gd02/timeout-probe.ts';
+import { reconcileHeldProbe } from '../../src/backend/gd02/held-recovery.ts';
 
 const context = { accountId: 'test-user', cloudId: 'test-cloud', installContext: 'test-install', extension: { project: { id: '123' } } };
 const calls: string[] = [];

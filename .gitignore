@@ -5,3 +5,5 @@
 /dist/
 /src/forge-generated/
 /.env.gd02
+# Unused starter scaffold; keep out of git status.
+/viscover/

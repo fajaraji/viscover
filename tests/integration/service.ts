@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { LocalRunService, type HandoffCandidate } from '../src/backend/gd04/service.ts';
-import { LocalPrivateStore } from '../src/backend/gd04/local-store.ts';
-import { LocalReservations } from '../src/backend/gd10/model.ts';
-import { samples } from '../src/ui/gd03-samples.ts';
-import type { Result, Review } from '../src/shared/contracts.ts';
-import type { IntegrationPort } from '../src/backend/gd02/integration.ts';
+import { LocalRunService, type HandoffCandidate } from '../../src/backend/gd04/service.ts';
+import { LocalPrivateStore } from '../../src/backend/gd04/local-store.ts';
+import { LocalReservations } from '../../src/backend/gd10/model.ts';
+import { samples } from '../../src/ui/gd03-samples.ts';
+import type { Result, Review } from '../../src/shared/contracts.ts';
+import type { IntegrationPort } from '../../src/backend/gd02/integration.ts';
 
 let now = Date.parse('2026-12-21T00:00:00Z'), allowed = true;
 const store = new LocalPrivateStore(() => true, () => now);
@@ -203,7 +203,7 @@ assert.equal(data(await service.invoke(context, app, 'listRuns', {})).items.leng
 failure(await service.invoke(context, app, 'getRun', { runId: other.runId }), 'NOT_FOUND');
 
 // 7. Full test-double integration: Confluence + IntegrationPort + HandoffHarness (auto, manual, unknown, reconciliation)
-const xml = readFileSync(new URL('./fixtures/confluence-product-facts.xml', import.meta.url), 'utf8');
+const xml = readFileSync(new URL('../fixtures/confluence-product-facts.xml', import.meta.url), 'utf8');
 let t = Date.parse('2026-12-21T00:00:00Z');
 let dispatchMode: 'OK' | 'AMBIGUOUS' = 'OK';
 let adminFlag = false;

@@ -198,7 +198,7 @@ These packets are **clearly fictional** and use distinct wording from the built-
 | `Shoe-B` | Model `1/5`, Fleet One `3/5`, Fleet Two `3/5`, `4` misses | `READY` | Approved row covers `ID`, `EU 41`, `Wide`, `IDR 789,000`; excerpt omits width. Prepare brief and stop at preview. |
 | `Lamp-B` | Model `0/3`, Spark Two `2/3`, Reed Five `2/3`, `3` misses | `COVERED` | Approved row covers `ID`, `USB-C`, `IDR 349,000`; excerpt uses equivalent synonym *“Type C connector”*. Do not propose duplicate copy. |
 
-### Recording into `docs/plans/gd15-observations.csv`
+### Recording into `docs/verification/gd15-observations.csv`
 
 - File path: [gd15-observations.csv](gd15-observations.csv) (keep original rows `NOT_RUN` until real sessions occur; make a new copy for any retest and preserve failures).
 - Exact CSV columns: `participant,phase,order,case_id,method,build,environment,setup_sec,fact_prep_sec,decision_sec,first_preview_sec,provider_wait_sec,observed,reason,correct,false_hold,incorrect_brief,help,confusing_clicks,accepted,rework_sec,evidence_id,status`

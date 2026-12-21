@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { countMentions, deriveAliasAnalysis } from '../src/domain/mentions.ts';
-import { samples } from '../src/ui/gd03-samples.ts';
+import { countMentions, deriveAliasAnalysis } from '../../src/domain/mentions.ts';
+import { samples } from '../../src/ui/gd03-samples.ts';
 
 const { product, batch } = structuredClone(samples[0]);
 const baseline = countMentions(product, batch);

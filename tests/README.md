@@ -1,6 +1,14 @@
-# GD-01 offline checks
+# Test suite and GD-01 offline checks
 
-From the repository root with Node 26 installed, run `node tests/gd01.ts`. There are no dependencies to install for this fixture check. For the locked application install and its measured clean-install timing, see the [GD-02 handoff](../docs/plans/gd02-handoff.md). A failure exits nonzero and prints its case ID, expected and actual values, and a safe next step to stderr. Missing or invalid fixture JSON is reported as `FIXTURE-LOAD` without echoing its contents.
+Tests are organized under four suites plus shared offline fixtures:
+
+- `domain/` (`npm run test:domain`): GD-01 fixture oracle (`gd01.ts`), mention matching (`mentions.ts`), Confluence fact parsing and validation (`facts.ts`), and decision/brief evaluation (`decision.ts`).
+- `ui/` (`npm run test:ui`): GD-03 input validation (`gd03-input.ts`), initial SSR UI smoke check (`gd03-ui.mjs`), and local session behavior (`session.ts`).
+- `integration/` (`npm run test:integration`): mock bridge helper (`mock-bridge.ts`), GD-04 local storage and scope (`gd04-local.ts`), GD-06 Confluence adapter (`gd06-adapter.ts`), GD-08 preview (`preview.ts`), GD-10 reservation model and Forge adapter (`reservations.ts`, `gd10-forge-adapter.ts`), run service (`service.ts`), and GD-14 integrated suite (`gd14-integrated.ts`).
+- `gd02/` (`npm run test:gd02`): GD-02 capability, bridge contract, SDK wiring, read guard, review binding, storage timing, independent channel, and worker-thread tests.
+- `fixtures/`: checked-in JSON and Confluence XML test fixtures used across suites.
+
+Run all suites with `npm test`. From the repository root with Node 26 installed, run `node tests/domain/gd01.ts` for the GD-01 offline fixture check. There are no dependencies to install for this fixture check. For the locked application install and its measured clean-install timing, see the [GD-02 handoff](../docs/handoffs/gd02-handoff.md). A failure exits nonzero and prints its case ID, expected and actual values, and a safe next step to stderr. Missing or invalid fixture JSON is reported as `FIXTURE-LOAD` without echoing its contents.
 
 The sample snapshots are simulations copied from PRD §25. Their human reviews are reference material, never app inputs or evidence of execution. The 29 rows and CE-1–8 are named reference expectations, not executed app decision tests. The offline fixture oracle checks 29 structured reference dispositions and seven combinations of competing dispositions against expected outcomes; it assumes reviewed input states and does not validate sources or imports. `reference-scenario-inputs.json` supplies concrete overrides relative to a named baseline for all 29 scenarios. Its dotted paths and array indices describe test setup, including reference-only review fields; they are not import payloads. The runner applies the relevant override values for REF-04 and REF-09 only; it checks the other scenarios' IDs and expectations without executing their overrides. Eight parser inputs are included, and no parser is implemented here. `gd01.ts` checks simple A01 and A08 sample counts and that editing a copy changes its counts without changing the original, not the full counting rules.
 

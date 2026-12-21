@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { Session, evaluate, evidenceFor } from '../src/ui/session.ts';
-import { samples } from '../src/ui/gd03-samples.ts';
+import { Session, evaluate, evidenceFor } from '../../src/ui/session.ts';
+import { samples } from '../../src/ui/gd03-samples.ts';
 
 let now = Date.parse('2026-12-21T00:00:00Z');
 const session = new Session(() => now);

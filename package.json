@@ -5,10 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "test:workflow": "node tests/mentions.ts && node tests/facts.ts && node tests/decision.ts && node tests/session.ts && node tests/preview.ts && node tests/reservations.ts && node tests/service.ts && node tests/gd06-adapter.ts && node tests/gd14-integrated.ts && node tests/gd10-forge-adapter.ts",
-    "posttest": "npm run test:workflow",
+    "preview": "vite preview --host 127.0.0.1",
     "build": "tsc --noEmit && tsc -p tsconfig.forge.json && vite build",
-    "test": "node tests/gd01.ts && node tests/gd02.ts && node tests/gd02-bridge-contract.ts && node tests/gd02-integration.ts && node tests/gd02-real-sdk.ts && node tests/gd02-review-binding.ts && node tests/gd02-read-guard.ts && node tests/gd02-storage-timing.ts && node tests/gd02-independent-channel.ts && node tests/gd02-workers.mjs && node tests/gd03-input.ts && node tests/gd03-ui.mjs && node tests/gd04-local.ts"
+    "test:domain": "node tests/domain/gd01.ts && node tests/domain/mentions.ts && node tests/domain/facts.ts && node tests/domain/decision.ts",
+    "test:ui": "node tests/ui/gd03-input.ts && node tests/ui/gd03-ui.mjs && node tests/ui/session.ts",
+    "test:integration": "node tests/integration/gd04-local.ts && node tests/integration/gd06-adapter.ts && node tests/integration/preview.ts && node tests/integration/reservations.ts && node tests/integration/gd10-forge-adapter.ts && node tests/integration/service.ts && node tests/integration/gd14-integrated.ts",
+    "test:gd02": "node tests/gd02/gd02.ts && node tests/gd02/gd02-bridge-contract.ts && node tests/gd02/gd02-integration.ts && node tests/gd02/gd02-real-sdk.ts && node tests/gd02/gd02-review-binding.ts && node tests/gd02/gd02-read-guard.ts && node tests/gd02/gd02-storage-timing.ts && node tests/gd02/gd02-independent-channel.ts && node tests/gd02/gd02-workers.mjs",
+    "test": "npm run test:domain && npm run test:ui && npm run test:integration && npm run test:gd02"
   },
   "dependencies": {
     "@forge/api": "8.6.1",

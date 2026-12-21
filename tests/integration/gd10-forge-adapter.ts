@@ -12,7 +12,7 @@ import {
   type ReservationAdmin,
   type ReservationCheck,
   type ReservationScope,
-} from '../src/backend/gd10/forge-reservation.ts';
+} from '../../src/backend/gd10/forge-reservation.ts';
 
 function clone(record: ForgeReservationRecord): ForgeReservationRecord {
   return {

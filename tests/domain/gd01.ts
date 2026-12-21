@@ -1,10 +1,11 @@
 import { readFileSync } from 'node:fs';
-import { decisionUi, type Decision } from '../src/shared/contracts.ts';
-import { invoke } from './mock-bridge.ts';
+import { decisionUi, type Decision } from '../../src/shared/contracts.ts';
+import { invoke } from '../integration/mock-bridge.ts';
 
-function load(path: string) {
+function load(name: string) {
+  const path = `tests/fixtures/${name}`;
   try {
-    return JSON.parse(readFileSync(path, 'utf8'));
+    return JSON.parse(readFileSync(new URL(`../fixtures/${name}`, import.meta.url), 'utf8'));
   } catch {
     console.error(`FIXTURE-LOAD: expected valid fixture ${path}; actual missing or invalid JSON. Restore the fixture from the approved reference.`);
     process.exit(1);
@@ -16,7 +17,7 @@ function check(id: string, actual: unknown, expected: unknown, remedy: string) {
     process.exitCode = 1;
   }
 }
-const sample = load('tests/fixtures/runner-x.json');
+const sample = load('runner-x.json');
 // This small fixture oracle covers the published baseline only; it is not the production matcher.
 const answers: string[] = sample.batch.answers.map((answer: { text: string }) => answer.text);
 const has = (answer: string, term: string) => new RegExp(`\\b${term}\\b`, 'i').test(answer);
@@ -29,11 +30,11 @@ editedAnswers[0] = `${editedAnswers[0]} Runner X is another option.`;
 check('A01-edited-target', editedAnswers.filter(answer => has(answer, 'Runner X')).length, 2, 'Recount after changing a simulated answer.');
 check('A01-edited-misses', editedAnswers.filter(answer => !has(answer, 'Runner X') && (has(answer, 'Runner A') || has(answer, 'Runner B'))).length, 3, 'Recompute misses from the edited answers.');
 check('A01-original-unchanged', answers.filter(answer => has(answer, 'Runner X')).length, 1, 'Keep the original fixture immutable.');
-const lamp = load('tests/fixtures/desk-eight.json');
+const lamp = load('desk-eight.json');
 const lampAnswers: string[] = lamp.batch.answers.map((answer: { text: string }) => answer.text);
 check('A08-reference-counts', ['Desk Eight', 'Lamp One', 'Desk Two'].map(term => lampAnswers.filter(answer => has(answer, term)).length), [0, 2, 2], 'Inspect the Desk Eight sample.');
 check('A08-reference-misses', lampAnswers.filter(answer => !has(answer, 'Desk Eight') && (has(answer, 'Lamp One') || has(answer, 'Desk Two'))).length, 3, 'Inspect the Desk Eight miss definition.');
-const cases = load('tests/fixtures/reference-cases.json');
+const cases = load('reference-cases.json');
 check('reference-coverage', cases.length, 29, 'Restore the reference rows.');
 check('reference-ids', cases.map((test: { id: string }) => test.id), Array.from({ length: 29 }, (_, i) => `REF-${String(i + 1).padStart(2, '0')}`), 'Restore the reference IDs and order.');
 // A fixture-level oracle over explicit reviewer dispositions. It does not read live
@@ -62,7 +63,7 @@ for (const test of cases) {
 const exactHalf = cases.find((test: { id: string }) => test.id === 'REF-12').input;
 check('REF-12-exact-half', exactHalf.targetMentions * 2, exactHalf.validAnswers, 'Use a target count exactly equal to half of valid answers.');
 check('reference-blocked', cases.filter((test: { status: string }) => test.status === 'blocked-interpretation').map((test: { id: string }) => test.id), [], 'Restore the approved reference cases.');
-const scenarios = load('tests/fixtures/reference-scenario-inputs.json');
+const scenarios = load('reference-scenario-inputs.json');
 check('scenario-ids', scenarios.map((test: { id: string }) => test.id), cases.filter((test: { status: string }) => test.status !== 'blocked-interpretation').map((test: { id: string }) => test.id), 'Restore all unblocked source-level scenario inputs.');
 for (const scenario of scenarios) {
   const reference = cases.find((test: { id: string }) => test.id === scenario.id);
@@ -93,7 +94,7 @@ check('REF-09-collision', collision, true, 'Use an alias shared across different
 const collisionInput = { ...cases.find((test: { id: string }) => test.id === 'REF-09').input, invalid: collision ? 'cross-entity alias collision' : null };
 check('REF-09-outcome', referenceDecision(collisionInput), collisionScenario.expected, 'Reject the cross-entity collision.');
 
-const guards = load('tests/fixtures/clarification-guards.json');
+const guards = load('clarification-guards.json');
 for (const guard of guards) {
   if (guard.attemptIds) {
     const duplicate = new Set(guard.attemptIds).size !== guard.attemptIds.length || new Set(guard.sourceObservationIds).size !== guard.sourceObservationIds.length;
@@ -114,17 +115,17 @@ const precedenceCases = [
   { id: 'ORDER-07', input: { ...readyInput, relevance: 'insufficient', page: 'equivalent' }, expected: 'REVIEW' },
 ];
 for (const test of precedenceCases) check(test.id, referenceDecision(test.input), test.expected, 'Inspect precedence in the offline reference oracle.');
-const clarifications = load('tests/fixtures/clarification-cases.json');
+const clarifications = load('clarification-cases.json');
 check('clarification-coverage', clarifications.map((test: { id: string }) => test.id), Array.from({ length: 8 }, (_, i) => `CE-${i + 1}`), 'Restore CE-1–8 in order.');
 for (const test of clarifications) check(`${test.id}-input`, Boolean(test.fixtureInput), true, 'Restore the structured fixture input.');
-const parserCases = load('tests/fixtures/confluence-cases.json');
+const parserCases = load('confluence-cases.json');
 for (const test of parserCases) {
   if (!test.fixture) continue;
   let available = true;
-  try { readFileSync(`tests/fixtures/${test.fixture}`, 'utf8'); } catch { available = false; }
+  try { readFileSync(new URL(`../fixtures/${test.fixture}`, import.meta.url), 'utf8'); } catch { available = false; }
   check(test.id, available, true, 'Restore the local parser input.');
 }
-const facts = load('tests/fixtures/fact-validation-cases.json');
+const facts = load('fact-validation-cases.json');
 check('fact-fixture-ids', facts.map((test: { id: string }) => test.id), Array.from({ length: 7 }, (_, i) => `FACT-${String(i + 1).padStart(2, '0')}`), 'Restore the fact-validation fixture cases.');
 check('decision-labels', Object.keys(decisionUi).length, 9, 'Restore all decision labels.');
 check('decision-label-content', Object.values(decisionUi).every(value => value.label.trim() && value.action.trim()), true, 'Provide a readable label and action for every outcome.');

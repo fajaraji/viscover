@@ -1,20 +1,20 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { LocalPrivateStore } from '../src/backend/gd04/local-store.ts';
-import { LocalRunService, type HandoffCandidate } from '../src/backend/gd04/service.ts';
-import { LocalReservations } from '../src/backend/gd10/model.ts';
-import { fetchApprovedFact } from '../src/backend/gd06/confluence.ts';
-import { previewIssue } from '../src/backend/gd08/preview.ts';
-import { parseImport, normalizePublicUrl } from '../src/shared/gd03-input.ts';
-import { countMentions, deriveAliasAnalysis } from '../src/domain/mentions.ts';
-import { checkPage, type FactRow } from '../src/domain/facts.ts';
-import { decide, type Evidence } from '../src/domain/decision.ts';
-import { buildBrief, compareRuns, reviewUpdate } from '../src/domain/brief.ts';
-import { samples } from '../src/ui/gd03-samples.ts';
-import type { Batch, Decision, PageReview, Product, Requirement, Result, Review } from '../src/shared/contracts.ts';
-import type { IntegrationPort } from '../src/backend/gd02/integration.ts';
+import { LocalPrivateStore } from '../../src/backend/gd04/local-store.ts';
+import { LocalRunService, type HandoffCandidate } from '../../src/backend/gd04/service.ts';
+import { LocalReservations } from '../../src/backend/gd10/model.ts';
+import { fetchApprovedFact } from '../../src/backend/gd06/confluence.ts';
+import { previewIssue } from '../../src/backend/gd08/preview.ts';
+import { parseImport, normalizePublicUrl } from '../../src/shared/gd03-input.ts';
+import { countMentions, deriveAliasAnalysis } from '../../src/domain/mentions.ts';
+import { checkPage, type FactRow } from '../../src/domain/facts.ts';
+import { decide, type Evidence } from '../../src/domain/decision.ts';
+import { buildBrief, compareRuns, reviewUpdate } from '../../src/domain/brief.ts';
+import { samples } from '../../src/ui/gd03-samples.ts';
+import type { Batch, Decision, PageReview, Product, Requirement, Result, Review } from '../../src/shared/contracts.ts';
+import type { IntegrationPort } from '../../src/backend/gd02/integration.ts';
 
-const fixture = (name: string) => readFileSync(new URL('./fixtures/' + name, import.meta.url), 'utf8');
+const fixture = (name: string) => readFileSync(new URL('../fixtures/' + name, import.meta.url), 'utf8');
 const loadJson = (name: string) => JSON.parse(fixture(name));
 const xml = fixture('confluence-product-facts.xml');
 
@@ -417,14 +417,14 @@ resv.expireClosed();
 // ---------------------------------------------------------------------------
 // 7. Production fail-closed guardrail assertions
 // ---------------------------------------------------------------------------
-const indexSrc = readFileSync(new URL('../src/backend/index.ts', import.meta.url), 'utf8');
+const indexSrc = readFileSync(new URL('../../src/backend/index.ts', import.meta.url), 'utf8');
 assert.match(indexSrc, /getCapabilities/);
 assert.ok(!/createIssue|reserveManualHandoff|reconcileHandoff|LocalRunService/.test(indexSrc), 'index.ts must only register getCapabilities');
 
-const capsSrc = readFileSync(new URL('../src/backend/capabilities.ts', import.meta.url), 'utf8');
+const capsSrc = readFileSync(new URL('../../src/backend/capabilities.ts', import.meta.url), 'utf8');
 assert.match(capsSrc, /handoffEnabled:\s*false/);
 
-const manifestSrc = readFileSync(new URL('../manifest.yml', import.meta.url), 'utf8');
+const manifestSrc = readFileSync(new URL('../../manifest.yml', import.meta.url), 'utf8');
 assert.ok(!manifestSrc.includes('write:jira-work'), 'manifest.yml must NOT request write:jira-work');
 assert.ok(!/external:\s*\n\s*fetch:/m.test(manifestSrc), 'manifest.yml must NOT declare external.fetch egress');
 

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { LocalReservations, type Check } from '../src/backend/gd10/model.ts';
+import { LocalReservations, type Check } from '../../src/backend/gd10/model.ts';
 
 let time = 100;
 const ledger = new LocalReservations(() => time);

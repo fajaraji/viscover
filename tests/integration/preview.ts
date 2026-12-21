@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
-import { previewIssue } from '../src/backend/gd08/preview.ts';
-import type { IntegrationPort } from '../src/backend/gd02/integration.ts';
-import { samples } from '../src/ui/gd03-samples.ts';
-import { sampleFact } from '../src/domain/facts.ts';
-import { countMentions } from '../src/domain/mentions.ts';
-import type { Review } from '../src/shared/contracts.ts';
+import { previewIssue } from '../../src/backend/gd08/preview.ts';
+import type { IntegrationPort } from '../../src/backend/gd02/integration.ts';
+import { samples } from '../../src/ui/gd03-samples.ts';
+import { sampleFact } from '../../src/domain/facts.ts';
+import { countMentions } from '../../src/domain/mentions.ts';
+import type { Review } from '../../src/shared/contracts.ts';
 
 const context = {accountId:'user',cloudId:'site',installContext:'project',extension:{project:{id:'101'}}};
 const app = {installationAri:{installationId:'install'}, environmentAri:{environmentId:'local'}};

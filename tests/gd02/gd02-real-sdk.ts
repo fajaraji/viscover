@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { kvs, ForgeKvsAPIError } from '@forge/kvs';
-import { createForgeRuntime, isKnownExperimentConflict } from '../src/backend/gd02/forge-runtime.ts';
-import type { RecordState } from '../src/backend/gd02/experiment.ts';
+import { createForgeRuntime, isKnownExperimentConflict } from '../../src/backend/gd02/forge-runtime.ts';
+import type { RecordState } from '../../src/backend/gd02/experiment.ts';
 
 const details = (status: number) => ({ status, statusText: 'fixture' });
 assert.equal(isKnownExperimentConflict(new ForgeKvsAPIError(details(409), { code: 'KEY_CONFLICT', message: 'fixture' })), true);

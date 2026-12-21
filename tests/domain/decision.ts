@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { countMentions } from '../src/domain/mentions.ts';
-import { checkPage, type FactRow } from '../src/domain/facts.ts';
-import { decide, emptyReview, matchedTerms, type Evidence } from '../src/domain/decision.ts';
-import { buildBrief, compareRuns, reviewUpdate } from '../src/domain/brief.ts';
-import type { Batch, Decision, PageReview, Product, Requirement, Review } from '../src/shared/contracts.ts';
+import { countMentions } from '../../src/domain/mentions.ts';
+import { checkPage, type FactRow } from '../../src/domain/facts.ts';
+import { decide, emptyReview, matchedTerms, type Evidence } from '../../src/domain/decision.ts';
+import { buildBrief, compareRuns, reviewUpdate } from '../../src/domain/brief.ts';
+import type { Batch, Decision, PageReview, Product, Requirement, Review } from '../../src/shared/contracts.ts';
 
 type Scenario = {
   id: string; base: string; expected: Decision; overrides: Record<string, unknown>;
@@ -20,7 +20,7 @@ type Fixture = {
     coverage: PageReview['status']; coverageReason: string;
   };
 };
-const load = (name: string) => JSON.parse(readFileSync(new URL('./fixtures/' + name, import.meta.url), 'utf8'));
+const load = (name: string) => JSON.parse(readFileSync(new URL('../fixtures/' + name, import.meta.url), 'utf8'));
 const scenarios: Scenario[] = load('reference-scenario-inputs.json');
 
 // Test-only interpreter of checked-in §26 fixture edits. No upload or UI accepts these paths.

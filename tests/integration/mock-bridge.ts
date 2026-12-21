@@ -1,4 +1,4 @@
-import { CONTRACT_VERSION, type Operations, type Result } from '../src/shared/contracts.ts';
+import { CONTRACT_VERSION, type Operations, type Result } from '../../src/shared/contracts.ts';
 
 /** Offline-only stub. It never grants access or simulates a successful write. */
 export function invoke<K extends keyof Operations>(operation: K, _input: Operations[K]['input']): Result<Operations[K]['output']> {
