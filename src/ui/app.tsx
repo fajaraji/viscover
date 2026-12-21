@@ -204,144 +204,219 @@ export function App({ initialMode = 'sample' }: { initialMode?: 'sample' | 'json
 
   return <main>
     <a className="skip-link" href="#workspace">Skip to main content</a>
-    <header><h1>Viscover</h1>
-    <nav aria-label="Main navigation"><button aria-current={page === 'check' ? 'page' : undefined} onClick={() => navigate('check')}>New check</button>
-    <button aria-current={page==='history'?'page':undefined} onClick={()=>navigate('history')}>History</button>
-    <button aria-current={page === 'products' ? 'page' : undefined} onClick={() => navigate('products')}>Products</button></nav></header>
-    <p className="notice"><b>Local practice</b> · Reload clears data. Use fictional or redacted text only. Jira and manual handoffs are disabled.</p>
+    <header className="app-header">
+      <div className="header-left">
+        <h1 className="brand">
+          <svg className="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <polygon points="1,3 10,3 16,18 22,3 31,3 18,30 14,30" fill="#181b22" />
+            <polygon points="16,18 22,3 31,3 18,30 16,30" fill="#1b4d9b" />
+          </svg>
+          Viscover
+        </h1>
+        <nav className="main-nav" aria-label="Main navigation">
+          <button aria-current={page === 'check' ? 'page' : undefined} onClick={() => navigate('check')}>New check</button>
+          <button aria-current={page === 'history' ? 'page' : undefined} onClick={() => navigate('history')}>History</button>
+          <button aria-current={page === 'products' ? 'page' : undefined} onClick={() => navigate('products')}>Products</button>
+        </nav>
+      </div>
+    </header>
+    <p className="practice-bar"><strong>Local practice</strong><span>Reload clears data. Use fictional or redacted text only. Jira and manual handoffs are disabled.</span></p>
     <div id="workspace" tabIndex={-1}>
-    {page==='review' ? current?<ReviewPanel key={current.id} check={current} previous={history.find(h=>h.id===current.parentId)}
-      save={next=>{try{setActive(session.save(next));}catch{navigate('history');announceError('Check unavailable. Start a new check.');}}}
-      rerun={()=>rerun(current)}
-      openProducts={()=>navigate('products')}
-      onClose={msg=>{navigate('history');announceStatus(msg);}}
-      onDeriveAliases={updatedProduct=>{
-        const derived=session.deriveAliases(current,updatedProduct);
+    {page === 'review' ? current ? <ReviewPanel key={current.id} check={current} previous={history.find(h => h.id === current.parentId)}
+      save={next => { try { setActive(session.save(next)); } catch { navigate('history'); announceError('Check unavailable. Start a new check.'); } }}
+      rerun={() => rerun(current)}
+      openProducts={() => navigate('products')}
+      onClose={msg => { navigate('history'); announceStatus(msg); }}
+      onDeriveAliases={updatedProduct => {
+        const derived = session.deriveAliases(current, updatedProduct);
         setActive(derived);
         announceStatus('Derived alias analysis created. Original run preserved in History.');
-      }}/>:<p>Check unavailable. Start a new check.</p>
-    :page==='history'?<section><h2 id="view-heading" tabIndex={-1}>History</h2>
-      {!history.length&&<p>No checks in this tab yet. Start a new check to see it here.</p>}
-      {history.slice(0,limit).map(h=>{
-        const parent=h.parentId?history.find(p=>p.id===h.parentId):undefined;
-        const comparability=parent?compareRuns(context(parent),context(h)):null;
-        const isConfirming=pendingDeleteCheck===h.id;
-        return <article className="answer" key={h.id}>
+      }} /> : <section className="workspace-surface"><p className="empty-state">Check unavailable. Start a new check.</p></section>
+    : page === 'history' ? <section className="workspace-surface">
+      <h2 id="view-heading" tabIndex={-1}>History</h2>
+      {!history.length && <p className="empty-state">No checks in this tab yet. Start a new check to see it here.</p>}
+      {history.slice(0, limit).map(h => {
+        const parent = h.parentId ? history.find(p => p.id === h.parentId) : undefined;
+        const comparability = parent ? compareRuns(context(parent), context(h)) : null;
+        const isConfirming = pendingDeleteCheck === h.id;
+        return <article className="history-item" key={h.id}>
           <div className="badge-row">
-            <span className="badge">{h.batch.kind==='SIMULATED'?'Simulated':'User supplied'}</span>
-            {comparability&&<span className="badge badge-compare">{comparability}</span>}
-            {h.derivedAliases&&<span className="badge badge-derived">Derived alias analysis · not an independent rerun</span>}
+            <span className="badge">{h.batch.kind === 'SIMULATED' ? 'Simulated' : 'User supplied'}</span>
+            {comparability && <span className="badge badge-compare">{comparability}</span>}
+            {h.derivedAliases && <span className="badge badge-derived">Derived alias analysis · not an independent rerun</span>}
           </div>
-          <small>{new Date(h.createdAt).toLocaleString()} · {h.batch.channel} · Expires {new Date(h.expiresAt).toLocaleString()}</small>
-          <h3>{h.product.model.name} · {evaluate(h).decision}</h3><p>{h.batch.question}</p>
-          <div className="actions"><button onClick={()=>{setActive(h);navigate('review');}}>Open review</button>
-          <button onClick={()=>rerun(h)}>Run again</button>
-          <button ref={el=>{if(el)deleteCheckBtnRefs.current.set(h.id,el);else deleteCheckBtnRefs.current.delete(h.id);}}
-            aria-expanded={isConfirming}
-            onClick={()=>setPendingDeleteCheck(isConfirming?null:h.id)}>Delete check</button></div>
-          {isConfirming&&<div className="inline-confirm" role="group" aria-label={`Confirm deleting ${h.product.model.name} check`}
-            onKeyDown={e=>{if(e.key==='Escape'){e.stopPropagation();cancelDeleteCheck(h.id);}}}>
+          <small className="meta-line">{new Date(h.createdAt).toLocaleString()} · {h.batch.channel} · Expires {new Date(h.expiresAt).toLocaleString()}</small>
+          <h3 className="history-title">{h.product.model.name} · {evaluate(h).decision}</h3>
+          <p className="lead">{h.batch.question}</p>
+          <div className="actions">
+            <button className="primary" onClick={() => { setActive(h); navigate('review'); }}>Open review</button>
+            <button onClick={() => rerun(h)}>Run again</button>
+            <button className="subtle" ref={el => { if (el) deleteCheckBtnRefs.current.set(h.id, el); else deleteCheckBtnRefs.current.delete(h.id); }}
+              aria-expanded={isConfirming}
+              onClick={() => setPendingDeleteCheck(isConfirming ? null : h.id)}>Delete check</button>
+          </div>
+          {isConfirming && <div className="inline-confirm" role="group" aria-label={`Confirm deleting ${h.product.model.name} check`}
+            onKeyDown={e => { if (e.key === 'Escape') { e.stopPropagation(); cancelDeleteCheck(h.id); } }}>
             <p>Delete the answers, review and page checks for <strong>{h.product.model.name}</strong>? This cannot be undone. Any existing Jira issue stays in Jira.</p>
             <div className="actions">
-              <button className="danger" onClick={()=>{
+              <button className="danger" onClick={() => {
                 session.remove(h);
-                if(parentId===h.id)setParentId(undefined);
-                if(active?.id===h.id)setActive(undefined);
+                if (parentId === h.id) setParentId(undefined);
+                if (active?.id === h.id) setActive(undefined);
                 setPendingDeleteCheck(null);
-                announceStatus('Removed '+h.product.model.name+' · '+session.history().length+' checks remaining.');
-                requestAnimationFrame(()=>statusRef.current?.focus());
+                announceStatus('Removed ' + h.product.model.name + ' · ' + session.history().length + ' checks remaining.');
+                requestAnimationFrame(() => statusRef.current?.focus());
               }}>Confirm delete</button>
-              <button onClick={()=>cancelDeleteCheck(h.id)}>Cancel</button>
+              <button onClick={() => cancelDeleteCheck(h.id)}>Cancel</button>
             </div>
           </div>}
         </article>;
       })}
-      {limit<history.length&&<button onClick={()=>setLimit(limit+5)}>Show more checks</button>}
-    </section>:page === 'products' ? <section><h2 id="view-heading" tabIndex={-1}>Product profile</h2><p>Changes remain in this page only. Select a sample or start with a blank profile.</p>
-      {session.products().map(p=>{
-        const isConfirming=pendingDeleteProfile===p.id;
+      {limit < history.length && <div className="actions"><button onClick={() => setLimit(limit + 5)}>Show more checks</button></div>}
+    </section> : page === 'products' ? <section className="workspace-surface">
+      <h2 id="view-heading" tabIndex={-1}>Product profile</h2>
+      <p className="lead">Changes remain in this page only. Select a sample or start with a blank profile.</p>
+      {session.products().map(p => {
+        const isConfirming = pendingDeleteProfile === p.id;
         return <div className="profile-row" key={p.id}>
           <div className="actions">
-            <button onClick={()=>{updateProduct(clone(p.profile));setEditing({id:p.id,revision:p.revision});setParentId(undefined);setQuestion('');}}>Edit {p.profile.model.name} · v{p.revision}</button>
-            <button ref={el=>{if(el)deleteProfileBtnRefs.current.set(p.id,el);else deleteProfileBtnRefs.current.delete(p.id);}}
+            <button onClick={() => { updateProduct(clone(p.profile)); setEditing({ id: p.id, revision: p.revision }); setParentId(undefined); setQuestion(''); }}>Edit {p.profile.model.name} · v{p.revision}</button>
+            <button className="subtle" ref={el => { if (el) deleteProfileBtnRefs.current.set(p.id, el); else deleteProfileBtnRefs.current.delete(p.id); }}
               aria-expanded={isConfirming}
-              onClick={()=>setPendingDeleteProfile(isConfirming?null:p.id)}>Delete {p.profile.model.name}</button>
+              onClick={() => setPendingDeleteProfile(isConfirming ? null : p.id)}>Delete {p.profile.model.name}</button>
           </div>
-          {isConfirming&&<div className="inline-confirm" role="group" aria-label={`Confirm deleting ${p.profile.model.name} profile`}
-            onKeyDown={e=>{if(e.key==='Escape'){e.stopPropagation();cancelDeleteProfile(p.id);}}}>
+          {isConfirming && <div className="inline-confirm" role="group" aria-label={`Confirm deleting ${p.profile.model.name} profile`}
+            onKeyDown={e => { if (e.key === 'Escape') { e.stopPropagation(); cancelDeleteProfile(p.id); } }}>
             <p>Delete profile <strong>{p.profile.model.name}</strong>? Earlier checks keep their own snapshots. Any existing Jira issue stays in Jira.</p>
             <div className="actions">
-              <button className="danger" onClick={()=>{
-                session.deleteProduct(p.id,p.revision);
+              <button className="danger" onClick={() => {
+                session.deleteProduct(p.id, p.revision);
                 setEditing(undefined);
                 setPendingDeleteProfile(null);
                 updateProduct(clone(blank));
                 announceStatus('Profile deleted.');
-                requestAnimationFrame(()=>statusRef.current?.focus());
+                requestAnimationFrame(() => statusRef.current?.focus());
               }}>Confirm delete</button>
-              <button onClick={()=>cancelDeleteProfile(p.id)}>Cancel</button>
+              <button onClick={() => cancelDeleteProfile(p.id)}>Cancel</button>
             </div>
           </div>}
         </div>;
       })}
-      <div className="actions"><button onClick={() => chooseSample(0)}>Runner X sample</button><button onClick={() => chooseSample(1)}>Desk Eight sample</button><button onClick={() => { setEditing(undefined);setParentId(undefined);updateProduct(clone(blank)); setQuestion(''); }}>Blank profile</button></div>
-      {entity('brand', 'Brand')}{entity('model', 'Model')}
-      <fieldset><legend>Competitors</legend>{product.rivals.map((rival, index) => <div className="competitor" key={index}>
-        {field(`Competitor ${index + 1} name`, rival.name, value => updateProduct({ ...product, rivals: product.rivals.map((r, i) => i === index ? { ...r, name: value } : r) }), { maxLength: 80 })}
-        <label>Type<select value={rival.type} onChange={e => updateProduct({ ...product, rivals: product.rivals.map((r, i) => i === index ? { ...r, type: e.target.value as 'BRAND' | 'MODEL' } : r) })}><option value="MODEL">Model</option><option value="BRAND">Brand</option></select></label>
-        {field('Aliases (comma separated)', rival.aliases.join(', '), value => updateProduct({ ...product, rivals: product.rivals.map((r, i) => i === index ? { ...r, aliases: value ? value.split(',').map(x => x.trimStart()) : [] } : r) }))}
-        {product.rivals.length > 1 && <button onClick={() => updateProduct({ ...product, rivals: product.rivals.filter((_, i) => i !== index) })}>Remove competitor {index + 1}</button>}
-      </div>)}<button disabled={product.rivals.length >= 5} onClick={() => updateProduct({ ...product, rivals: [...product.rivals, { name: '', aliases: [], type: 'MODEL' }] })}>Add competitor</button></fieldset>
-      <div className="grid">
-      {field('Product key', product.productKey, value => updateProduct({ ...product, productKey: value }))}
-      {field('Market (two-letter country code)', product.market, value => updateProduct({ ...product, market: value.toUpperCase() }), { maxLength: 2 })}
-      <label>Language<select value={product.locale} onChange={e => updateProduct({ ...product, locale: e.target.value as 'en' | 'id' })}><option value="en">English</option><option value="id">Indonesian</option></select></label>
-      {field('Fact topic', product.topic, value => updateProduct({ ...product, topic: value }))}
-      <div className="page-id-group">
-        <label htmlFor="confluence-page-id">Confluence page ID or URL (optional)</label>
-        <div className="page-id-row">
-          <input id="confluence-page-id" placeholder="e.g. 123456 or https://viscover.atlassian.net/wiki/..." value={product.pageId || ''} onChange={e => updateProduct({ ...product, pageId: e.target.value })} aria-invalid={!!pageIdError || undefined}/>
-          <button type="button" onClick={extractPageId}>Extract page ID</button>
-        </div>
-        {pageIdError&&<p role="alert" className="alert">{pageIdError}</p>}
+      <div className="actions">
+        <button onClick={() => chooseSample(0)}>Runner X sample</button>
+        <button onClick={() => chooseSample(1)}>Desk Eight sample</button>
+        <button className="subtle" onClick={() => { setEditing(undefined); setParentId(undefined); updateProduct(clone(blank)); setQuestion(''); }}>Blank profile</button>
       </div>
-      {field('Public page URL', product.publicUrl, value => updateProduct({ ...product, publicUrl: value }), { type: 'url' })}
-      </div><button className="primary" onClick={saveProfile}>Save profile</button>
-    </section> : <section><h2 id="view-heading" tabIndex={-1}>New check</h2><p>Find out which products appear in answers to a buyer’s question, then review the evidence before proposing an edit.</p><div className="grid"><label>Product<select value={editing?.id??'-1'} onChange={e => {
-      const saved=session.products().find(p=>p.id===e.target.value);
-      if(saved){updateProduct(saved.profile);setEditing({id:saved.id,revision:saved.revision});setQuestion('');setParentId(undefined);switchMode('json');}
-      else if(e.target.value!=='-1')chooseSample(Number(e.target.value));
-    }}><option value="-1">Current draft · {product.model.name || 'Untitled'}</option>{samples.map((s, i) => <option key={s.product.productKey} value={i}>{s.product.model.name} sample</option>)}{session.products().map(p=><option key={p.id} value={p.id}>{p.profile.model.name} · v{p.revision}</option>)}</select></label>
-      <label>Buyer question<textarea id="buyer-question" rows={3} value={question} onChange={e => { setQuestion(e.target.value); clearEvidence(); announceStatus('Question changed. Previous answers were cleared; import fresh answers.'); }} /></label></div>
-      <p>Market: {product.market || 'not set'} · Language: {product.locale} · Source: {mode === 'sample' ? 'Simulated sample' : 'User import'}</p>
-      <fieldset><legend>Answer source</legend><div className="actions"><button aria-pressed={mode === 'sample'} onClick={() => switchMode('sample')}>Sample</button><button aria-pressed={mode === 'json'} onClick={() => switchMode('json')}>JSON import</button><button aria-pressed={mode === 'cards'} onClick={() => switchMode('cards')}>Answer cards</button></div></fieldset>
-      {mode === 'sample' && <div><p>Sample data is fictional and simulated. Loading a sample also restores its original question and product.</p><div className="actions"><button onClick={() => chooseSample(0)}>Load Runner X sample · 5 answers</button><button onClick={() => chooseSample(1)}>Load Desk Eight sample · 3 answers</button></div></div>}
-      {mode === 'json' && <div><h3>Import a batch</h3><p>Use a batch-only JSON object, up to 512 KB. The question, market and language must match this check. Remove private customer data.</p>
+      <div className="grid-2">
+        {entity('brand', 'Brand')}
+        {entity('model', 'Model')}
+      </div>
+      <fieldset><legend>Competitors</legend>
+        {product.rivals.map((rival, index) => <div className="competitor" key={index}>
+          <div className="grid-2">
+            {field(`Competitor ${index + 1} name`, rival.name, value => updateProduct({ ...product, rivals: product.rivals.map((r, i) => i === index ? { ...r, name: value } : r) }), { maxLength: 80 })}
+            <label>Type<select value={rival.type} onChange={e => updateProduct({ ...product, rivals: product.rivals.map((r, i) => i === index ? { ...r, type: e.target.value as 'BRAND' | 'MODEL' } : r) })}><option value="MODEL">Model</option><option value="BRAND">Brand</option></select></label>
+          </div>
+          {field('Aliases (comma separated)', rival.aliases.join(', '), value => updateProduct({ ...product, rivals: product.rivals.map((r, i) => i === index ? { ...r, aliases: value ? value.split(',').map(x => x.trimStart()) : [] } : r) }))}
+          {product.rivals.length > 1 && <button className="subtle" onClick={() => updateProduct({ ...product, rivals: product.rivals.filter((_, i) => i !== index) })}>Remove competitor {index + 1}</button>}
+        </div>)}
+        <div className="actions"><button disabled={product.rivals.length >= 5} onClick={() => updateProduct({ ...product, rivals: [...product.rivals, { name: '', aliases: [], type: 'MODEL' }] })}>Add competitor</button></div>
+      </fieldset>
+      <fieldset><legend>Market and source</legend>
+        <div className="grid">
+          {field('Product key', product.productKey, value => updateProduct({ ...product, productKey: value }))}
+          {field('Market (two-letter country code)', product.market, value => updateProduct({ ...product, market: value.toUpperCase() }), { maxLength: 2 })}
+          <label>Language<select value={product.locale} onChange={e => updateProduct({ ...product, locale: e.target.value as 'en' | 'id' })}><option value="en">English</option><option value="id">Indonesian</option></select></label>
+          {field('Fact topic', product.topic, value => updateProduct({ ...product, topic: value }))}
+          <div className="page-id-group">
+            <label htmlFor="confluence-page-id">Confluence page ID or URL (optional)</label>
+            <div className="page-id-row">
+              <input id="confluence-page-id" placeholder="e.g. 123456 or https://viscover.atlassian.net/wiki/..." value={product.pageId || ''} onChange={e => updateProduct({ ...product, pageId: e.target.value })} aria-invalid={!!pageIdError || undefined} />
+              <button type="button" onClick={extractPageId}>Extract page ID</button>
+            </div>
+            {pageIdError && <p role="alert" className="alert">{pageIdError}</p>}
+          </div>
+          {field('Public page URL', product.publicUrl, value => updateProduct({ ...product, publicUrl: value }), { type: 'url' })}
+        </div>
+      </fieldset>
+      <div className="footer-bar">
+        <span className="helper-note">Profiles are saved for this tab session only.</span>
+        <button className="primary" onClick={saveProfile}>Save profile</button>
+      </div>
+    </section> : <section className="workspace-surface">
+      <h2 id="view-heading" tabIndex={-1}>New check</h2>
+      <p className="lead">Find out which products appear in answers to a buyer’s question, then review the evidence before proposing an edit.</p>
+      <div className="grid-2">
+        <label>Product<select value={editing?.id ?? '-1'} onChange={e => {
+          const saved = session.products().find(p => p.id === e.target.value);
+          if (saved) { updateProduct(saved.profile); setEditing({ id: saved.id, revision: saved.revision }); setQuestion(''); setParentId(undefined); switchMode('json'); }
+          else if (e.target.value !== '-1') chooseSample(Number(e.target.value));
+        }}><option value="-1">Current draft · {product.model.name || 'Untitled'}</option>{samples.map((s, i) => <option key={s.product.productKey} value={i}>{s.product.model.name} sample</option>)}{session.products().map(p => <option key={p.id} value={p.id}>{p.profile.model.name} · v{p.revision}</option>)}</select></label>
+        <label>Buyer question<textarea id="buyer-question" rows={3} value={question} onChange={e => { setQuestion(e.target.value); clearEvidence(); announceStatus('Question changed. Previous answers were cleared; import fresh answers.'); }} /></label>
+      </div>
+      <p className="meta-line">Market: {product.market || 'not set'} · Language: {product.locale} · Source: {mode === 'sample' ? 'Simulated sample' : 'User import'}</p>
+      <fieldset><legend>Answer source</legend>
+        <div className="segmented">
+          <button aria-pressed={mode === 'sample'} onClick={() => switchMode('sample')}>Sample</button>
+          <button aria-pressed={mode === 'json'} onClick={() => switchMode('json')}>JSON import</button>
+          <button aria-pressed={mode === 'cards'} onClick={() => switchMode('cards')}>Answer cards</button>
+        </div>
+      </fieldset>
+      {mode === 'sample' && <div className="section-block">
+        <p className="lead">Sample data is fictional and simulated. Loading a sample also restores its original question and product.</p>
+        <div className="actions">
+          <button onClick={() => chooseSample(0)}>Load Runner X sample · 5 answers</button>
+          <button onClick={() => chooseSample(1)}>Load Desk Eight sample · 3 answers</button>
+        </div>
+      </div>}
+      {mode === 'json' && <div className="section-block">
+        <h3>Import a batch</h3>
+        <p className="lead">Use a batch-only JSON object, up to 512 KB. The question, market and language must match this check. Remove private customer data.</p>
         <div className="actions template-actions">
           <button type="button" onClick={() => copyText(example, 'Valid 3-answer template')}>Copy valid template</button>
           <button type="button" onClick={() => copyText(invalidFixture, 'Invalid fixture')}>Copy invalid fixture</button>
         </div>
-        <details><summary>Copyable valid 3-answer fictional lamp batch example</summary><p>Three completed fictional answers (Desk Eight style) that immediately pass NEED_MORE. Adjust the question, market and language to match your check.</p><pre>{example}</pre></details>
-        <details><summary>Invalid full fixture example</summary><p>Do not import product or review information. Paste only the batch object.</p><pre>{invalidFixture}</pre></details>
+        <details className="panel-details"><summary>Copyable valid 3-answer fictional lamp batch example</summary><p>Three completed fictional answers (Desk Eight style) that immediately pass NEED_MORE. Adjust the question, market and language to match your check.</p><pre>{example}</pre></details>
+        <details className="panel-details"><summary>Invalid full fixture example</summary><p>Do not import product or review information. Paste only the batch object.</p><pre>{invalidFixture}</pre></details>
         <label>JSON file<input type="file" accept=".json,application/json" onChange={async e => { const file = e.target.files?.[0]; const generation = ++fileGeneration.current; setBatch(null); setJson(''); setConfirmed([]); if (!file) return; if (file.size > 512 * 1024) { announceError('The file is over 512 KB. Choose a smaller batch.'); return; } try { const value = await file.text(); if (generation !== fileGeneration.current) return; setJson(value); announceStatus('File loaded. Validate it before continuing.'); } catch { if (generation === fileGeneration.current) announceError('Could not read the file. Try again.'); } }} /></label>
-        <label>Batch JSON<textarea id="batch-json" rows={10} value={json} onChange={e => { fileGeneration.current++; setJson(e.target.value); setBatch(null); setConfirmed([]); }} /></label><button onClick={importJson}>Validate JSON</button>
+        <label>Batch JSON<textarea id="batch-json" rows={10} value={json} onChange={e => { fileGeneration.current++; setJson(e.target.value); setBatch(null); setConfirmed([]); }} /></label>
+        <div className="actions"><button onClick={importJson}>Validate JSON</button></div>
       </div>}
-      {mode === 'cards' && <div><h3>Paste answer cards</h3><p>Use excerpts you have the right to share. Do not paste customer ticket contents. The app cannot verify that attempts are independent.</p>
-        {field('Source or channel', source, value => { setSource(value); setBatch(null); }, { id: 'card-source' })}
-        {field('Model version, if known', modelVersion, value => { setModelVersion(value); setBatch(null); })}
+      {mode === 'cards' && <div className="section-block">
+        <h3>Paste answer cards</h3>
+        <p className="lead">Use excerpts you have the right to share. Do not paste customer ticket contents. The app cannot verify that attempts are independent.</p>
+        <div className="grid-2">
+          {field('Source or channel', source, value => { setSource(value); setBatch(null); }, { id: 'card-source' })}
+          {field('Model version, if known', modelVersion, value => { setModelVersion(value); setBatch(null); })}
+        </div>
         <label className="check"><input type="checkbox" checked={sameQuestion} onChange={e => { setSameQuestion(e.target.checked); setBatch(null); }} />All answers use the same question and conditions.</label>
         <label className="check"><input type="checkbox" checked={rights} onChange={e => { setRights(e.target.checked); setBatch(null); }} />I have the right to use these answers.</label>
-        {cards.map((card, index) => <div className="card" key={card.attemptId}><label>Answer {index + 1}<textarea rows={4} maxLength={12000} value={card.text} onChange={e => { setCards(cards.map(c => c.attemptId === card.attemptId ? { ...c, text: e.target.value } : c)); setBatch(null); setConfirmed([]); }} /></label><button onClick={() => { setCards(cards.filter(c => c.attemptId !== card.attemptId)); setBatch(null); }}>Remove answer {index + 1}</button></div>)}
+        {cards.map((card, index) => <div className="card" key={card.attemptId}>
+          <label>Answer {index + 1}<textarea rows={4} maxLength={12000} value={card.text} onChange={e => { setCards(cards.map(c => c.attemptId === card.attemptId ? { ...c, text: e.target.value } : c)); setBatch(null); setConfirmed([]); }} /></label>
+          <button className="subtle" onClick={() => { setCards(cards.filter(c => c.attemptId !== card.attemptId)); setBatch(null); }}>Remove answer {index + 1}</button>
+        </div>)}
         <div className="actions"><button onClick={addCard} disabled={cards.length >= 10}>Add answer</button><button onClick={importCards}>Validate cards</button></div>
       </div>}
-      {batch && <div className="prepared"><h3>Prepared answers</h3><p>{batch.kind === 'SIMULATED' ? 'Simulated sample' : 'User supplied'} · {batch.channel} · {batch.answers.length} answers</p>
-        {batch.answers.filter(answer => answer.status === 'completed' && answer.text.trim()).length < 3 && <p>At least three completed answers are needed; add more answers under the same conditions.</p>}
-        {batch.answers.map((answer, index) => <div className="answer" key={answer.attemptId}>{mode === 'sample' ? <label>Simulated answer {index + 1}<textarea maxLength={12000} value={answer.text} onChange={e => { const value = e.target.value; setBatch({ ...batch, answers: batch.answers.map(a => a.attemptId === answer.attemptId ? { ...a, text: value } : a) }); setConfirmed([]); }} /></label> : <><strong>Answer {index + 1}</strong><p>{answer.text || `[${answer.status}]`}</p></>}{repeats.includes(answer.attemptId) && <label className="check"><input type="checkbox" checked={confirmed.includes(answer.attemptId)} onChange={e => setConfirmed(e.target.checked ? [...confirmed, answer.attemptId] : confirmed.filter(id => id !== answer.attemptId))} />This repeated text is from a distinct observation.</label>}</div>)}
-        {hasUnconfirmed && <p>Confirm each repeated answer before continuing.</p>}
-        <button className="primary" disabled={hasUnconfirmed} onClick={start}>Check now</button>
+      {batch && <div className="prepared">
+        <h3>Prepared answers</h3>
+        <p className="meta-line">{batch.kind === 'SIMULATED' ? 'Simulated sample' : 'User supplied'} · {batch.channel} · {batch.answers.length} answers</p>
+        {batch.answers.filter(answer => answer.status === 'completed' && answer.text.trim()).length < 3 && <p className="notice">At least three completed answers are needed; add more answers under the same conditions.</p>}
+        {batch.answers.map((answer, index) => <div className="answer" key={answer.attemptId}>
+          {mode === 'sample' ? <label>Simulated answer {index + 1}<textarea rows={3} maxLength={12000} value={answer.text} onChange={e => { const value = e.target.value; setBatch({ ...batch, answers: batch.answers.map(a => a.attemptId === answer.attemptId ? { ...a, text: value } : a) }); setConfirmed([]); }} /></label> : <><span className="answer-index">Answer {index + 1}</span><p className="original">{answer.text || `[${answer.status}]`}</p></>}
+          {repeats.includes(answer.attemptId) && <label className="check"><input type="checkbox" checked={confirmed.includes(answer.attemptId)} onChange={e => setConfirmed(e.target.checked ? [...confirmed, answer.attemptId] : confirmed.filter(id => id !== answer.attemptId))} />This repeated text is from a distinct observation.</label>}
+        </div>)}
+        {hasUnconfirmed && <p className="notice">Confirm each repeated answer before continuing.</p>}
+        <div className="footer-bar">
+          <span className="helper-note">{batch.answers.length} answers ready for review.</span>
+          <button className="primary" disabled={hasUnconfirmed} onClick={start}>Check now</button>
+        </div>
       </div>}
     </section>}
-    </div><div id="status-message" ref={statusRef} tabIndex={-1} role={isError ? 'alert' : 'status'} aria-live={isError ? 'assertive' : 'polite'}>{message && <p className={isError ? 'status status-error' : 'status'}>{message}</p>}{warnings.map(w => <p key={w}>{w}</p>)}</div>
+    </div>
+    <div id="status-message" className="status-region" ref={statusRef} tabIndex={-1} role={isError ? 'alert' : 'status'} aria-live={isError ? 'assertive' : 'polite'}>
+      {message && <p className={isError ? 'status status-error' : 'status'}>{message}</p>}
+      {warnings.map(w => <p className="notice" key={w}>{w}</p>)}
+    </div>
   </main>;
 }
 
