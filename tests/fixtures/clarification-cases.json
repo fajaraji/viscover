@@ -1,0 +1,124 @@
+[
+  {
+    "id": "CE-1",
+    "input": "Denied access; active conflicting approvals; invalid or changed source",
+    "expected": "Hide denied evidence; otherwise active conflict precedes missing approval; invalid source requests verification.",
+    "fixtureInput": {
+      "access": "DENIED",
+      "activeStatements": [
+        "Wide option",
+        "Standard only"
+      ],
+      "sourceVersion": "changed",
+      "expectedVisibleEvidence": false,
+      "expectedWritesAllowed": false
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "CE-2",
+    "input": "Confirmed failed requirement; incomplete review; equivalent page wording",
+    "expected": "NOT_FIT without page when no higher blocker; unresolved is REVIEW; equivalent wording is COVERED.",
+    "fixtureInput": {
+      "higherBlocker": false,
+      "requirements": [
+        {
+          "id": "r1",
+          "fit": "NO",
+          "reason": "over budget"
+        }
+      ],
+      "page": null,
+      "expectedDecision": "NOT_FIT"
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "CE-3",
+    "input": "Negative target mention and alternative selection",
+    "expected": "Count the mention; require human confirmation of positive, relevant alternatives.",
+    "fixtureInput": {
+      "answer": "Runner X is not recommended; Runner A may fit.",
+      "target": "Runner X",
+      "alternative": "Runner A",
+      "humanPositiveConfirmation": false,
+      "expectedTargetMentions": 1,
+      "expectedQualifyingAlternatives": 0
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "CE-4",
+    "input": "Repeated observation ID or identical text",
+    "expected": "Reject repeated IDs; warn on identical text and require independent-attempt confirmation.",
+    "fixtureInput": {
+      "observations": [
+        {
+          "attemptId": "a",
+          "sourceObservationId": "obs-1",
+          "text": "Same"
+        },
+        {
+          "attemptId": "b",
+          "sourceObservationId": "obs-1",
+          "text": "Same"
+        }
+      ],
+      "expectedValid": false,
+      "remedy": "reject repeated source observation ID"
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "CE-5",
+    "input": "Zero target mentions and fewer than two tracked misses",
+    "expected": "NO_SIGNAL with actual comparator count and option to review competitors.",
+    "fixtureInput": {
+      "validAnswers": 3,
+      "targetMentions": 0,
+      "trackedMisses": 1,
+      "expectedDecision": "NO_SIGNAL",
+      "expectedComparatorCount": 1
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "CE-6",
+    "input": "Markdown label, URL destination, bare domain and bounded aliases",
+    "expected": "Count visible labels, exclude destinations and domains, normalize and match whole token sequences.",
+    "fixtureInput": {
+      "text": "[Runner A](https://example.test/Runner-X) example.test/Runner-X Runner X2",
+      "target": "Runner X",
+      "competitor": "Runner A",
+      "expectedTargetMentions": 0,
+      "expectedCompetitorMentions": 1
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "CE-7",
+    "input": "Literal brand within model, cross-entity collision or short alias",
+    "expected": "Count literal brand; reject collisions; warn and show context for short or generic aliases.",
+    "fixtureInput": {
+      "text": "Brand R Runner X",
+      "brand": "Brand R",
+      "model": "Runner X",
+      "expectedBrandMentions": 1,
+      "expectedModelMentions": 1
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "CE-8",
+    "input": "Changed aliases make original question leading",
+    "expected": "Revalidate question; preserve original and expiry; derived analysis starts with empty review.",
+    "fixtureInput": {
+      "question": "Which shoes compare to RX Wide?",
+      "addedAlias": "RX Wide",
+      "expectedDecision": "INVALID_INPUT",
+      "expectedNewReview": "EMPTY",
+      "expectedExpiry": "unchanged"
+    },
+    "status": "reference-only"
+  }
+]

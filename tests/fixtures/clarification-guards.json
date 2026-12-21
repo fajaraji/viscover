@@ -1,0 +1,46 @@
+[
+  {
+    "id": "GUARD-DUPLICATE-ATTEMPT",
+    "attemptIds": [
+      "01",
+      "01"
+    ],
+    "sourceObservationIds": [
+      "obs-01",
+      "obs-02"
+    ],
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "id": "GUARD-DUPLICATE-OBSERVATION",
+    "attemptIds": [
+      "01",
+      "02"
+    ],
+    "sourceObservationIds": [
+      "obs-01",
+      "obs-01"
+    ],
+    "expected": "INVALID_INPUT"
+  },
+  {
+    "id": "GUARD-SHORT-ALIAS",
+    "modelAliases": [
+      "X"
+    ],
+    "competitorAliases": [
+      "Runner A"
+    ],
+    "expected": "WARN_REVIEW"
+  },
+  {
+    "id": "GUARD-GENERIC-ALIAS",
+    "modelAliases": [
+      "Wide"
+    ],
+    "competitorAliases": [
+      "Runner A"
+    ],
+    "expected": "WARN_REVIEW"
+  }
+]

@@ -1,0 +1,37 @@
+modules:
+  jira:projectPage:
+    - key: viscover-project-page
+      resource: main
+      resolver:
+        function: resolver
+      title: Viscover
+  function:
+    - key: resolver
+      handler: forge-generated/backend/index.handler
+resources:
+  - key: main
+    path: dist
+permissions:
+  scopes:
+    - read:jira-work
+    - read:page:confluence
+    - storage:app
+app:
+  storage:
+    entities:
+      - name: gd02-experiment
+        attributes:
+          revision:
+            type: integer
+          state:
+            type: string
+          owner:
+            type: string
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
+  runtime:
+    name: nodejs24.x
+  id: ari:cloud:ecosystem::app/ab220d62-2e04-48f6-90cb-5e0c5d0a0fbc

@@ -1,0 +1,15 @@
+participant,phase,order,case_id,method,build,environment,setup_sec,fact_prep_sec,decision_sec,first_preview_sec,provider_wait_sec,observed,reason,correct,false_hold,incorrect_brief,help,confusing_clicks,accepted,rework_sec,evidence_id,status
+P1,guard,1,R1,installed,,,,,,,,,,,,,,,,,,NOT_RUN
+P1,guard,2,R2,installed,,,,,,,,,,,,,,,,,,NOT_RUN
+P1,guard,3,R3,installed,,,,,,,,,,,,,,,,,,NOT_RUN
+P1,comparison,1,Shoe,manual,,,,,,,,,,,,,,,,,,NOT_RUN
+P1,comparison,2,Lamp,installed,,,,,,,,,,,,,,,,,,NOT_RUN
+P1,crossover,1,Shoe,installed,,,,,,,,,,,,,,,,,,NOT_RUN
+P1,crossover,2,Lamp,manual,,,,,,,,,,,,,,,,,,NOT_RUN
+P2,guard,1,R3,installed,,,,,,,,,,,,,,,,,,NOT_RUN
+P2,guard,2,R2,installed,,,,,,,,,,,,,,,,,,NOT_RUN
+P2,guard,3,R1,installed,,,,,,,,,,,,,,,,,,NOT_RUN
+P2,comparison,1,Lamp,installed,,,,,,,,,,,,,,,,,,NOT_RUN
+P2,comparison,2,Shoe,manual,,,,,,,,,,,,,,,,,,NOT_RUN
+P2,crossover,1,Lamp,manual,,,,,,,,,,,,,,,,,,NOT_RUN
+P2,crossover,2,Shoe,installed,,,,,,,,,,,,,,,,,,NOT_RUN

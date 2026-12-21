@@ -1,0 +1,553 @@
+[
+  {
+    "id": "REF-01",
+    "acceptance": "A01",
+    "scenario": "baseline",
+    "expected": "READY",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": null,
+      "validAnswers": 5,
+      "targetMentions": 1,
+      "misses": 4,
+      "fact": "current",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "missing",
+      "variant": "baseline"
+    }
+  },
+  {
+    "id": "REF-02",
+    "acceptance": "A02",
+    "scenario": "full token and URL",
+    "expected": "READY",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": null,
+      "validAnswers": 5,
+      "targetMentions": 1,
+      "misses": 4,
+      "fact": "current",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "missing",
+      "variant": "bounded-token-and-url"
+    }
+  },
+  {
+    "id": "REF-03",
+    "acceptance": "A02",
+    "scenario": "alias with punctuation",
+    "expected": "READY",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": null,
+      "validAnswers": 5,
+      "targetMentions": 1,
+      "misses": 4,
+      "fact": "current",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "missing",
+      "variant": "alias-punctuation"
+    }
+  },
+  {
+    "id": "REF-04",
+    "acceptance": "A02",
+    "scenario": "repeated mention within one answer",
+    "expected": "READY",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": null,
+      "validAnswers": 5,
+      "targetMentions": 1,
+      "misses": 4,
+      "fact": "current",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "missing",
+      "variant": "repeated-mention-within-one-answer"
+    }
+  },
+  {
+    "id": "REF-05",
+    "acceptance": "A02",
+    "scenario": "duplicate text needs confirmation",
+    "expected": "INVALID_INPUT",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": "duplicate text not confirmed",
+      "validAnswers": 5,
+      "targetMentions": 1,
+      "misses": 4,
+      "fact": "current",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "missing",
+      "variant": "baseline"
+    }
+  },
+  {
+    "id": "REF-06",
+    "acceptance": "A02",
+    "scenario": "confirmed repeated text",
+    "expected": "READY",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": null,
+      "validAnswers": 5,
+      "targetMentions": 1,
+      "misses": 4,
+      "fact": "current",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "missing",
+      "variant": "independent-identical-text-confirmed"
+    }
+  },
+  {
+    "id": "REF-07",
+    "acceptance": "A03",
+    "scenario": "conflicting ID",
+    "expected": "INVALID_INPUT",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": "duplicate observation ID",
+      "validAnswers": 5,
+      "targetMentions": 1,
+      "misses": 4,
+      "fact": "current",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "missing",
+      "variant": "baseline"
+    }
+  },
+  {
+    "id": "REF-08",
+    "acceptance": "A03",
+    "scenario": "branded question",
+    "expected": "INVALID_INPUT",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": "question names monitored entity",
+      "validAnswers": 5,
+      "targetMentions": 1,
+      "misses": 4,
+      "fact": "current",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "missing",
+      "variant": "baseline"
+    }
+  },
+  {
+    "id": "REF-09",
+    "acceptance": "A03",
+    "scenario": "cross-entity alias collision",
+    "expected": "INVALID_INPUT",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": "cross-entity alias collision",
+      "validAnswers": 5,
+      "targetMentions": 1,
+      "misses": 4,
+      "fact": "current",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "missing",
+      "variant": "cross-entity-alias-collision"
+    }
+  },
+  {
+    "id": "REF-10",
+    "acceptance": "A03",
+    "scenario": "partial capture",
+    "expected": "NEED_MORE",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": null,
+      "validAnswers": 2,
+      "targetMentions": 0,
+      "misses": 2,
+      "fact": "current",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "missing",
+      "variant": "baseline"
+    }
+  },
+  {
+    "id": "REF-11",
+    "acceptance": "A03",
+    "scenario": "empty and refusal",
+    "expected": "NEED_MORE",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": null,
+      "validAnswers": 1,
+      "targetMentions": 0,
+      "misses": 1,
+      "fact": "current",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "missing",
+      "variant": "baseline"
+    }
+  },
+  {
+    "id": "REF-12",
+    "acceptance": "A04",
+    "scenario": "exact half",
+    "expected": "NO_SIGNAL",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": null,
+      "validAnswers": 4,
+      "targetMentions": 2,
+      "misses": 2,
+      "fact": "current",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "missing",
+      "variant": "baseline"
+    }
+  },
+  {
+    "id": "REF-13",
+    "acceptance": "A04",
+    "scenario": "one miss",
+    "expected": "NO_SIGNAL",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": null,
+      "validAnswers": 5,
+      "targetMentions": 1,
+      "misses": 1,
+      "fact": "current",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "missing",
+      "variant": "baseline"
+    }
+  },
+  {
+    "id": "REF-14",
+    "acceptance": "A05",
+    "scenario": "stale",
+    "expected": "VERIFY_FACT",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": null,
+      "validAnswers": 5,
+      "targetMentions": 1,
+      "misses": 4,
+      "fact": "changed",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "missing",
+      "variant": "baseline"
+    }
+  },
+  {
+    "id": "REF-15",
+    "acceptance": "A05",
+    "scenario": "draft",
+    "expected": "VERIFY_FACT",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": null,
+      "validAnswers": 5,
+      "targetMentions": 1,
+      "misses": 4,
+      "fact": "draft",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "missing",
+      "variant": "baseline"
+    }
+  },
+  {
+    "id": "REF-16",
+    "acceptance": "A05",
+    "scenario": "past date",
+    "expected": "VERIFY_FACT",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": null,
+      "validAnswers": 5,
+      "targetMentions": 1,
+      "misses": 4,
+      "fact": "expired",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "missing",
+      "variant": "baseline"
+    }
+  },
+  {
+    "id": "REF-17",
+    "acceptance": "A05",
+    "scenario": "inclusive today",
+    "expected": "READY",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": null,
+      "validAnswers": 5,
+      "targetMentions": 1,
+      "misses": 4,
+      "fact": "valid-through-today",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "missing",
+      "variant": "baseline"
+    }
+  },
+  {
+    "id": "REF-18",
+    "acceptance": "A05",
+    "scenario": "wrong country",
+    "expected": "VERIFY_FACT",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": null,
+      "validAnswers": 5,
+      "targetMentions": 1,
+      "misses": 4,
+      "fact": "wrong-market",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "missing",
+      "variant": "baseline"
+    }
+  },
+  {
+    "id": "REF-19",
+    "acceptance": "A05",
+    "scenario": "no evidence",
+    "expected": "VERIFY_FACT",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": null,
+      "validAnswers": 5,
+      "targetMentions": 1,
+      "misses": 4,
+      "fact": "missing",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "missing",
+      "variant": "baseline"
+    }
+  },
+  {
+    "id": "REF-20",
+    "acceptance": "A06",
+    "scenario": "over budget reviewed by user",
+    "expected": "NOT_FIT",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": null,
+      "validAnswers": 5,
+      "targetMentions": 1,
+      "misses": 4,
+      "fact": "current",
+      "relevance": "two-distinct-confirmed",
+      "fit": "no",
+      "page": "missing",
+      "variant": "baseline"
+    }
+  },
+  {
+    "id": "REF-21",
+    "acceptance": "A06",
+    "scenario": "missing review",
+    "expected": "REVIEW",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": null,
+      "validAnswers": 5,
+      "targetMentions": 1,
+      "misses": 4,
+      "fact": "current",
+      "relevance": "two-distinct-confirmed",
+      "fit": "unanswered",
+      "page": "missing",
+      "variant": "baseline"
+    }
+  },
+  {
+    "id": "REF-22",
+    "acceptance": "A06",
+    "scenario": "irrelevant alternatives",
+    "expected": "REVIEW",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": null,
+      "validAnswers": 5,
+      "targetMentions": 1,
+      "misses": 4,
+      "fact": "current",
+      "relevance": "insufficient",
+      "fit": "yes",
+      "page": "missing",
+      "variant": "baseline"
+    }
+  },
+  {
+    "id": "REF-23",
+    "acceptance": "A06",
+    "scenario": "missing excerpt",
+    "expected": "REVIEW",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": null,
+      "validAnswers": 5,
+      "targetMentions": 1,
+      "misses": 4,
+      "fact": "current",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "unanswered",
+      "variant": "baseline"
+    }
+  },
+  {
+    "id": "REF-24",
+    "acceptance": "A06",
+    "scenario": "term override requires reason",
+    "expected": "REVIEW",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": null,
+      "validAnswers": 5,
+      "targetMentions": 1,
+      "misses": 4,
+      "fact": "current",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "missing-without-override-reason",
+      "variant": "baseline"
+    }
+  },
+  {
+    "id": "REF-25",
+    "acceptance": "A07",
+    "scenario": "synonym",
+    "expected": "COVERED",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": null,
+      "validAnswers": 5,
+      "targetMentions": 1,
+      "misses": 4,
+      "fact": "current",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "equivalent",
+      "variant": "baseline"
+    }
+  },
+  {
+    "id": "REF-26",
+    "acceptance": "A07",
+    "scenario": "page conflicts",
+    "expected": "CONFLICT",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": null,
+      "validAnswers": 5,
+      "targetMentions": 1,
+      "misses": 4,
+      "fact": "current",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "conflicting",
+      "variant": "baseline"
+    }
+  },
+  {
+    "id": "REF-27",
+    "acceptance": "A07",
+    "scenario": "conflicting active rows",
+    "expected": "CONFLICT",
+    "status": "reference-only",
+    "input": {
+      "product": "runner-x",
+      "invalid": null,
+      "validAnswers": 5,
+      "targetMentions": 1,
+      "misses": 4,
+      "fact": "conflicting-active",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "missing",
+      "variant": "baseline"
+    }
+  },
+  {
+    "id": "REF-28",
+    "acceptance": "A08",
+    "scenario": "new product",
+    "expected": "COVERED",
+    "status": "reference-only",
+    "input": {
+      "product": "desk-eight",
+      "invalid": null,
+      "validAnswers": 3,
+      "targetMentions": 0,
+      "misses": 3,
+      "fact": "current",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "equivalent",
+      "variant": "baseline"
+    }
+  },
+  {
+    "id": "REF-29",
+    "acceptance": "A08",
+    "scenario": "revised lamp page",
+    "expected": "READY",
+    "status": "reference-only",
+    "input": {
+      "product": "desk-eight",
+      "invalid": null,
+      "validAnswers": 3,
+      "targetMentions": 0,
+      "misses": 3,
+      "fact": "current",
+      "relevance": "two-distinct-confirmed",
+      "fit": "yes",
+      "page": "missing",
+      "variant": "baseline"
+    }
+  }
+]

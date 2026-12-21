@@ -1,4 +1,4 @@
-# GEO Discovery
+# Viscover
 
 **Product Requirements Document v1.1** · Codegeist 2026 · Apps for Business Teams · 19 December 2026
 
@@ -46,7 +46,7 @@
 
 ## 01 Product decisions
 
-**GEO Discovery helps marketing teams identify products that fit buyers’ needs but rarely appear in AI answers, then shows which information on the website may need clarification.**
+**Viscover helps marketing teams identify products that fit buyers’ needs but rarely appear in AI answers, then shows which information on the website may need clarification.**
 
 ### The problem we will solve
 
@@ -96,7 +96,7 @@ The initial target is a team with several product models and knowledge spread ac
 
 ### What Rani sees
 
-1. In a Jira project, she opens **GEO Discovery**. She selects **Runner X** and enters a buyer question without naming a brand.
+1. In a Jira project, she opens **Viscover**. She selects **Runner X** and enters a buyer question without naming a brand.
 2. She selects **Check now**. In this example, the app uses five simulated answers for that question. The **Sample · 5 simulated answers** label remains visible.
 3. She sees Runner X in 1 of 5 answers and Runner A in 4. She opens an answer that missed Runner X and sees a quote about a wide shoe shape.
 4. In **Review evidence**, Rani sees facts from the product team. The Wide option, EU 42 size, price, and market all fit. She checks the page text and confirms it does not explain width.
@@ -283,7 +283,7 @@ Show every field that will be copied. Editing must not change the source or coun
 
 | Screen area | Content and actions |
 | --- | --- |
-| Header | GEO Discovery · New check · History · Products |
+| Header | Viscover · New check · History · Products |
 | Two inputs | Product [Runner X] · Buyer question [Which running shoes for wide feet ...?] |
 | Source | Sample / Import · Market ID · English · Check now |
 | Waiting | Import progress, valid and failed counts, and recovery action |
@@ -373,6 +373,8 @@ Use a non-executing parser with external entities disabled. Locate the unique Pr
 4. Unsupported required fields allow explicit manual export after acquiring the same reservation. Preview takes no lock. Explain the hold before export. Keep the hold until reconciliation. Embed an opaque reference in both paths. Never send an automatic POST for a manual export.
 5. On timeout, crash or uncertain acceptance, keep UNKNOWN or stranded PENDING locked. No blind retries or manual fallback. A project administrator with current access verifies project, scope, issue and reference. Link confirmed success. Require proven noncreation and a terminated worker before retry. Neither elapsed time nor empty search suffices. Protect every transition against stale workers and concurrent reconcilers.
 6. Page verification is separate from closure. An authorized administrator confirms Jira completion before CLOSED. Require new evidence and review to reopen. Invalidate stale previews across deletion, closure, expiry and recreation.
+
+> **Amendment `D-Alt` (approved 21 December 2026):** Where in-flight KVS completion after invocation timeout cannot be directly observed, use the approved fail-closed two-phase custom-entity reservation (`src/backend/gd10/forge-reservation.ts`, verified locally via `tests/gd10-forge-adapter.ts`): strict conditional transactions (`createExclusive`, `conditionalSet`, `conditionalDelete`; no unconditional overwrite), no active TTL, and a 30 s hard invocation ceiling (`FORGE_HARD_INVOCATION_CEILING_MS = 30_000`: 25 s Forge timeout + 5 s clock-skew margin). `ADMIN_VERIFIED_NONCREATION` release requires an authorized project admin with current `browse` + `sourceAccess`, `now() >= invocationDeadlineAt`, `adminConfirmedNoIssueInJira === true`, a trimmed audit note `>= 10` characters, and a conditional delete matching `expectedRevision` and `expectedGeneration`; `EMPTY_SEARCH` remains strictly rejected. Post-dispatch failure in `recordDispatchResult` leaves `PENDING` held (zero retries). Closed records retain for 30 days and require fresh `evidenceHash` and `reviewHash` to reopen. Live Forge custom-entity wiring and Jira writes remain disabled pending separate authorization.
 
 ## 15 Live API testing
 
@@ -508,6 +510,8 @@ If blocked on 20 December, demonstrate available sample and import paths interna
 2. In Developer Console, open the app, select **Distribution**, **Edit**, then **Sharing** for access outside the organization. Complete the details, save, and copy the installation link. Use an app without a Marketplace license request so the installation link can be shared. [S21]
 3. Use a second admin account on a separate site. Test Jira installation, Confluence connection, and ordinary-member access. Confirm **Try sample** and **Import answers** work outside the team environment.
 4. Follow the English guide from the beginning. Test changed inputs, document reads, creation of one issue, and a negative case. Do not show personal data, keys, or sources you are not authorized to use.
+
+> **Scope Exception `S-01` (approved 21 December 2026):** Only `viscover.atlassian.net` is currently available (no separate clean second site exists). For GD-18, the approved substitute rehearses cold/fresh-project installation in a disposable Jira project on `viscover.atlassian.net` using authorized admin and ordinary-member accounts. **Residual risk:** an external second-tenant cold install from the outside-team distribution link has not been tested by the team and remains a documented limitation.
 
 ### Devpost and maintenance
 
@@ -1066,19 +1070,19 @@ Desk Eight is a rechargeable desk lamp with USB-C charging in Indonesia at IDR 3
 
 ## 26 Test cases and results log
 
-The following 29 cases have been checked with the local reference logic. Repeat the tests in the app after implementation. Use Runner X as the starting example, except A08, which uses Desk Eight. Price or text changes require an appropriate human review.
+The following 29 cases are reference expectations. Repeat the tests in the app after implementation. Use Runner X as the starting example, except A08, which uses Desk Eight. Price or text changes require an appropriate human review.
 
 | No. | ID | Scenario | Expected result |
 | --- | --- | --- | --- |
 | 1 | A01 | baseline | `READY` |
 | 2 | A02 | full token and URL | `READY` |
 | 3 | A02 | alias with punctuation | `READY` |
-| 4 | A02 | repeated attempt | `READY` |
+| 4 | A02 | repeated mention within one answer | `READY` |
 | 5 | A02 | duplicate text needs confirmation | `INVALID_INPUT` |
 | 6 | A02 | confirmed repeated text | `READY` |
 | 7 | A03 | conflicting ID | `INVALID_INPUT` |
 | 8 | A03 | branded question | `INVALID_INPUT` |
-| 9 | A03 | ambiguous alias | `INVALID_INPUT` |
+| 9 | A03 | cross-entity alias collision | `INVALID_INPUT` |
 | 10 | A03 | partial capture | `NEED_MORE` |
 | 11 | A03 | empty and refusal | `NEED_MORE` |
 | 12 | A04 | exact half | `NO_SIGNAL` |
@@ -1116,7 +1120,7 @@ A marketer can check whether a product that fits a buyer's request is missing fr
 
 1. As a site administrator, open the installation link in the submission. Choose a test site with Jira Cloud. Use a site with both Jira and Confluence for the optional connected test. If the installer requires both, choose a site that has both. Install the app on Jira first, then connect Confluence on the same site for that test.
 2. Use a disposable Jira project. A tester needs permission to browse it. To test writing, use a project where the tester can create a standard non-subtask issue, preferably one that only requires a summary and the ordinary system fields.
-3. Open the project and select **GEO Discovery** in project navigation. Authorize the app when prompted. The built-in sample and text import do not need a paid account, an API key or a public website. Creating a test issue writes to Jira. Stop at the preview if you do not want to write.
+3. Open the project and select **Viscover** in project navigation. Authorize the app when prompted. The built-in sample and text import do not need a paid account, an API key or a public website. Creating a test issue writes to Jira. Stop at the preview if you do not want to write.
 
 ### A. Inspect the evidence
 
@@ -1169,13 +1173,13 @@ Internal recording plan for a verified release. The presenter can leave space fo
 | Time | Screen | Suggested narration |
 | --- | --- | --- |
 | 0:00-0:25 | Show the buyer's question and a plain product page. | “I need running shoes for wide feet. EU 42. Under one million rupiah. A shopper asks an AI assistant for options. We sell exactly that shoe. Would they see it?” |
-| 0:25-0:55 | In Jira, choose the connected Runner X profile. Import the five example answers. Show the simulation label and click Check now. | “We built GEO Discovery for marketing teams. Here I'm using five simulated answers so you can reproduce every step. Each answer counts once per product, even if a name repeats.” |
+| 0:25-0:55 | In Jira, choose the connected Runner X profile. Import the five example answers. Show the simulation label and click Check now. | “We built Viscover for marketing teams. Here I'm using five simulated answers so you can reproduce every step. Each answer counts once per product, even if a name repeats.” |
 | 0:55-1:25 | Expand 1/5, then the four misses. Open answers 01 and 05. | “Our brand appears twice. Our actual model appears once. Four answers mention another option without Runner X. Look at this answer. It talks about width. That gives us something specific to investigate.” |
 | 1:25-2:00 | Open the connected fact table and the website excerpt. | “Our product team has approved the Wide option in EU 42 for Indonesia at 799,000 rupiah. Here is the source and its version. The public page lists sizes and the price. Can you find a word about width?” |
 | 2:00-2:25 | Mark two relevant alternatives. Confirm fit and missing information. | “The marketer checks every requirement. We cannot see why the model chose another shoe. We can see that a customer reading this page would have a hard time answering a simple question.” |
 | 2:25-3:15 | Preview the task, select the FAQ template, approve and create one Jira issue. Open it. | “Our editor gets one precise request. Explain the Wide option beside the size selector. The brief includes the approved fact, where it came from and what to verify. The writer owns the wording. I'll confirm what will be shared and open the issue we just created.” |
 | 3:15-3:45 | Paste the revised excerpt and review it. Show COVERED. | “Now the page explains the option. We can close the information gap without creating another task. The earlier observation is still one out of five. A new test is a separate question.” |
-| 3:45-4:15 | Show Desk Eight with a different question and three imported answers. Change two answers to include Desk Eight and rerun. | “Here is a different product. Change the evidence and the decision changes too. This time no edit is suggested. GEO Discovery helps a marketing team decide when a page deserves work and when to leave it alone.” |
+| 3:45-4:15 | Show Desk Eight with a different question and three imported answers. Change two answers to include Desk Eight and rerun. | “Here is a different product. Change the evidence and the decision changes too. This time no edit is suggested. Viscover helps a marketing team decide when a page deserves work and when to leave it alone.” |
 
 ### Devpost draft
 
@@ -1183,7 +1187,7 @@ Internal recording plan for a verified release. The presenter can leave space fo
 
 **Problem** · Teams can measure AI mentions and still struggle to decide what to change. A product fact may be approved internally but missing from the page that helps a buyer choose.
 
-**Approach** · GEO Discovery connects a buyer question, observed answers, a specific Confluence fact and a reviewer-supplied page excerpt. A marketer checks product fit and the meaning of the public copy. If the evidence supports an edit, they can create one traceable Jira task. The review can also stop unsupported or duplicate edits.
+**Approach** · Viscover connects a buyer question, observed answers, a specific Confluence fact and a reviewer-supplied page excerpt. A marketer checks product fit and the meaning of the public copy. If the evidence supports an edit, they can create one traceable Jira task. The review can also stop unsupported or duplicate edits.
 
 **How it uses Forge** · A Forge project page brings evidence into Jira. Resolvers check project access, read the selected Confluence page with the current user's permissions, recompute the decision and submit a reviewed issue. Forge storage keeps checks separate and prevents duplicate handoffs.
 

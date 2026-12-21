@@ -1,0 +1,90 @@
+{
+  "product": {
+    "productKey": "DL8",
+    "brand": {
+      "name": "Studio D",
+      "aliases": []
+    },
+    "model": {
+      "name": "Desk Eight",
+      "aliases": []
+    },
+    "rivals": [
+      {
+        "name": "Lamp One",
+        "aliases": []
+      },
+      {
+        "name": "Desk Two",
+        "aliases": []
+      }
+    ],
+    "topic": "USB-C charging",
+    "publicUrl": "https://shop.example/desk-eight"
+  },
+  "asOf": "2026-12-17",
+  "batch": {
+    "schemaVersion": 1,
+    "kind": "SIMULATED",
+    "channel": "Example engine",
+    "modelVersion": "fixture-v1",
+    "question": "Which USB-C rechargeable desk lamps under IDR 500,000 can I buy in Indonesia?",
+    "market": "ID",
+    "locale": "en",
+    "answers": [
+      {
+        "attemptId": "01",
+        "status": "completed",
+        "capturedAt": "2026-12-17T04:00:00Z",
+        "text": "Lamp One is rechargeable via USB-C and fits that budget.",
+        "citations": []
+      },
+      {
+        "attemptId": "02",
+        "status": "completed",
+        "capturedAt": "2026-12-17T04:01:00Z",
+        "text": "Desk Two has a USB-C port and is sold below IDR 500,000.",
+        "citations": []
+      },
+      {
+        "attemptId": "03",
+        "status": "completed",
+        "capturedAt": "2026-12-17T04:02:00Z",
+        "text": "Compare Lamp One with Desk Two for a rechargeable desk lamp.",
+        "citations": []
+      }
+    ]
+  },
+  "source": {
+    "pageVersion": 3,
+    "facts": [
+      {
+        "productKey": "DL8",
+        "market": "ID",
+        "topic": "USB-C charging",
+        "status": "PUBLIC_OK",
+        "validUntil": "2027-12-31",
+        "statement": "Desk Eight is a rechargeable desk lamp with USB-C charging in Indonesia at IDR 399,000.",
+        "terms": [
+          "USB-C",
+          "Type C"
+        ]
+      }
+    ]
+  },
+  "snapshot": {
+    "capturedAt": "2026-12-17T05:10:00Z",
+    "text": "Desk Eight is a rechargeable desk lamp with USB-C charging in Indonesia at IDR 399,000."
+  },
+  "review": {
+    "pageVersion": 3,
+    "fit": "YES",
+    "fitReason": "Charging, product type, market and price all fit.",
+    "relevantIds": [
+      "01",
+      "02"
+    ],
+    "coverage": "PRESENT",
+    "coverageReason": "The description already explains the charging port."
+  }
+}

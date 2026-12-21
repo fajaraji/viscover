@@ -1,4 +1,4 @@
-# GEO Discovery P0 implementation plan
+# Viscover P0 implementation plan
 
 ## Implementation plan
 
@@ -34,6 +34,8 @@ The local rules PDF §1 lists Dec 22 noon Pacific and judging through Feb 3, 202
 | GD-15–20 | Run the paired comparison, prepare the English demo and judge guide. | Rehearse clean installation and verify access with new inputs. | Record results by acceptance ID. Obtain separate release authorization before deployment, sharing or submission. |
 
 ### Review behavior
+
+Owner-approved §26 clarification: case 4 repeats a mention within one answer; case 9 is a cross-entity alias collision. Reject repeated IDs and collisions; warn on short or generic aliases.
 
 1. **Compare answers.** Count model, brand and competitors separately. Inspect original answers and citations. Confirm two distinct misses with relevant alternatives, even if both name the same competitor. Allow “Too few relevant answers” and “Unsure”.
 2. **Check fit.** Show market, approved statement, expiry and source version. Require a reason for Fits, Does not fit or Unsure against every buyer requirement.
@@ -84,6 +86,8 @@ Bind each preview to observed generation, permissions, source and exact payload.
 
 Keep Page updated separate from Jira CLOSED. Confirm the linked issue and completed Jira status with an authorized administrator. Require new evidence and review before another generation. Invalidate stale previews through closure, deletion, index expiry and recreation. Retain closed links at most 30 days. Scope paged history by installation, project and user. Enforce seven-day access expiry on reads and retain cleanup until deletion is proven.
 
+- **Owner-approved Amendment `D-Alt` (21 Dec 2026):** Supersedes the unobservable in-flight KVS completion prerequisite with a fail-closed two-phase custom-entity reservation (`src/backend/gd10/forge-reservation.ts`, `tests/gd10-forge-adapter.ts`): strict conditional transactions (`createExclusive`, `conditionalSet`, `conditionalDelete`), no active TTL, `FORGE_HARD_INVOCATION_CEILING_MS = 30_000` (25 s timeout + 5 s clock-skew margin), 5-condition `ADMIN_VERIFIED_NONCREATION` release (`EMPTY_SEARCH` rejected), fail-closed `PENDING` on post-dispatch failure, and 30-day closed retention requiring fresh `evidenceHash` and `reviewHash` to reopen. Live Forge wiring and Jira writes remain disabled pending separate authorization. See [Owner Decisions Addendum](../reviews/autoplan-reconciliation.md#owner-decisions-addendum-21-december-2026).
+
 ### Validation and schedule
 
 - Reassess the §19 schedule from actual progress. This checkout contains planning artifacts. Forge, Jira, Confluence and live provider behavior still need evidence. Keep P1 work deferred.
@@ -92,6 +96,7 @@ Keep Page updated separate from Jira CLOSED. Confirm the linked issue and comple
 - **GD-02/06/08** Verify Jira project context, user-scoped Confluence reads, required scopes and compatibility on actual sites. Check project-specific browse/create permissions, paginated issue types and required fields, and request durations under slow reads. Revalidate on write. Use a non-executing storage parser with external entity resolution disabled. Test the seven columns, heading, nested text, entities, dates, status macros, version changes, malformed or multiple tables and noncurrent pages. Require actionable row/column errors.
 - **GD-14** Keep all 29 reference cases plus CE-1–8. Cover invalid URLs, unsafe text, oversized imports, access loss, concurrent users, manual versus automatic races, interrupted writes, hidden issues, delayed visibility, two reconcilers, stale generations, expiry and deletion. Keep ten sessions across two projects for active paths. Defer queue, midnight quota and paid retry cases with Live. Before any future provider rollout, verify consent, retention, real citations, budgets, attempt admission and redelivery without double charging.
 - **GD-15/18** Keep the six internal decisions, three-minute installed preview target and a timed blocked decision. Separately record a cold install via the sharing link on a second site with admin and ordinary member roles. Demonstrate Jira-only sample, independent import, connected approval revocation, one real task, duplicate prevention, recheck and deletion. Record commit, environment, result and sanitized evidence. No runtime pass is claimed here.
+- **Owner-approved Scope Exception `S-01` (21 Dec 2026):** Because only `viscover.atlassian.net` is available, GD-18 may rehearse fresh-project installation in a disposable Jira project on `viscover.atlassian.net` with authorized admin and ordinary-member accounts. Residual risk: external second-tenant cold install from the outside-team distribution link remains untested by the team and must be disclosed honestly. See [Owner Decisions Addendum](../reviews/autoplan-reconciliation.md#owner-decisions-addendum-21-december-2026).
 - After the hackathon, observe 3–5 marketers reviewing recent work. Measure editor acceptance, rework and time spent maintaining facts.
 
 

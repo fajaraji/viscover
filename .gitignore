@@ -1,3 +1,7 @@
 # Local gstack installation; maintained as its own checkout.
 /vendor/gstack/
 *.[pP][dD][fF]
+/node_modules/
+/dist/
+/src/forge-generated/
+/.env.gd02

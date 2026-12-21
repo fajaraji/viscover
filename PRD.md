@@ -1,4 +1,4 @@
-# GEO Discovery
+# Viscover
 
 **Product Requirements Document v1.0** · Codegeist 2026 · Apps for Business Teams · 17 Desember 2026
 
@@ -46,7 +46,7 @@
 
 ## 01 Keputusan produk
 
-**GEO Discovery membantu tim marketing menemukan saat produk yang sesuai dengan kebutuhan pembeli jarang muncul dalam jawaban AI, lalu menunjukkan informasi apa yang layak diperjelas di situs.**
+**Viscover membantu tim marketing menemukan saat produk yang sesuai dengan kebutuhan pembeli jarang muncul dalam jawaban AI, lalu menunjukkan informasi apa yang layak diperjelas di situs.**
 
 ### Masalah yang akan kita selesaikan
 
@@ -96,7 +96,7 @@ Target awal ialah tim dengan beberapa model produk dan pengetahuan yang tersebar
 
 ### Yang dilihat Rani
 
-1. Di proyek Jira, ia membuka **GEO Discovery**. Ia memilih **Runner X** dan mengetik pertanyaan pembeli tanpa menyebut merek.
+1. Di proyek Jira, ia membuka **Viscover**. Ia memilih **Runner X** dan mengetik pertanyaan pembeli tanpa menyebut merek.
 2. Ia memilih **Check now**. Dalam contoh ini aplikasi memakai lima jawaban simulasi yang terkait dengan pertanyaan tersebut. Label **Sample · 5 simulated answers** tetap terlihat.
 3. Ia melihat Runner X muncul 1 dari 5 kali. Runner A muncul 4 kali. Ia membuka jawaban yang melewatkan Runner X dan melihat kutipan tentang bentuk sepatu yang lebar.
 4. Di **Review evidence**, Rani melihat fakta dari tim produk. Varian Wide, ukuran EU 42, harga dan pasar cocok. Ia memeriksa teks halaman dan memastikan informasi lebar belum dijelaskan.
@@ -281,7 +281,7 @@ Perlihatkan semua bidang yang akan disalin. Penyuntingan tidak boleh mengubah su
 
 | Area layar | Isi dan tindakan |
 | --- | --- |
-| Header | GEO Discovery · New check · History · Products |
+| Header | Viscover · New check · History · Products |
 | Dua isian | Product [Runner X] · Buyer question [Which running shoes for wide feet ...?] |
 | Sumber | Sample / Import / Live · Market ID · English · Check now |
 | Menunggu | 2 of 3 attempts complete · Leave safely · View history |
@@ -1063,19 +1063,19 @@ Desk Eight is a rechargeable desk lamp with USB-C charging in Indonesia at IDR 3
 
 ## 26 Kasus uji dan pencatatan hasil
 
-Ke-29 kasus berikut sudah diperiksa dengan logika referensi lokal. Setelah implementasi, ulangi pengujian pada aplikasi. Gunakan Runner X sebagai contoh awal, kecuali untuk A08 yang memakai Desk Eight. Perubahan harga atau teks perlu disertai tinjauan manusia yang sesuai.
+Ke-29 kasus berikut merupakan ekspektasi referensi. Setelah implementasi, ulangi pengujian pada aplikasi. Gunakan Runner X sebagai contoh awal, kecuali untuk A08 yang memakai Desk Eight. Perubahan harga atau teks perlu disertai tinjauan manusia yang sesuai.
 
 | No. | ID | Skenario | Hasil yang diharapkan |
 | --- | --- | --- | --- |
 | 1 | A01 | baseline | `READY` |
 | 2 | A02 | full token and URL | `READY` |
 | 3 | A02 | alias with punctuation | `READY` |
-| 4 | A02 | repeated attempt | `READY` |
+| 4 | A02 | repeated mention within one answer | `READY` |
 | 5 | A02 | duplicate text needs confirmation | `INVALID_INPUT` |
 | 6 | A02 | confirmed repeated text | `READY` |
 | 7 | A03 | conflicting ID | `INVALID_INPUT` |
 | 8 | A03 | branded question | `INVALID_INPUT` |
-| 9 | A03 | ambiguous alias | `INVALID_INPUT` |
+| 9 | A03 | cross-entity alias collision | `INVALID_INPUT` |
 | 10 | A03 | partial capture | `NEED_MORE` |
 | 11 | A03 | empty and refusal | `NEED_MORE` |
 | 12 | A04 | exact half | `NO_SIGNAL` |
@@ -1113,7 +1113,7 @@ A marketer can check whether a product that fits a buyer's request is missing fr
 
 1. As a site administrator, open the installation link in the submission. Choose a test site with Jira Cloud. Use a site with both Jira and Confluence for the optional connected test. If the installer requires both, choose a site that has both. Install the app on Jira first, then connect Confluence on the same site for that test.
 2. Use a disposable Jira project. A tester needs permission to browse it. To test writing, use a project where the tester can create a standard non-subtask issue, preferably one that only requires a summary and the ordinary system fields.
-3. Open the project and select **GEO Discovery** in project navigation. Authorize the app when prompted. The built-in sample and text import do not need a paid account, an API key or a public website. Creating a test issue writes to Jira. Stop at the preview if you do not want to write.
+3. Open the project and select **Viscover** in project navigation. Authorize the app when prompted. The built-in sample and text import do not need a paid account, an API key or a public website. Creating a test issue writes to Jira. Stop at the preview if you do not want to write.
 
 ### A. Inspect the evidence
 
@@ -1169,13 +1169,13 @@ Internal recording plan for a verified release. The presenter can leave space fo
 | Time | Screen | Suggested narration |
 | --- | --- | --- |
 | 0:00-0:25 | Show the buyer's question and a plain product page. | “I need running shoes for wide feet. EU 42. Under one million rupiah. A shopper asks an AI assistant for options. We sell exactly that shoe. Would they see it?” |
-| 0:25-0:55 | In Jira, choose the connected Runner X profile. Import the five example answers. Show the simulation label and click Check now. | “We built GEO Discovery for marketing teams. Here I'm using five simulated answers so you can reproduce every step. Each answer counts once per product, even if a name repeats.” |
+| 0:25-0:55 | In Jira, choose the connected Runner X profile. Import the five example answers. Show the simulation label and click Check now. | “We built Viscover for marketing teams. Here I'm using five simulated answers so you can reproduce every step. Each answer counts once per product, even if a name repeats.” |
 | 0:55-1:25 | Expand 1/5, then the four misses. Open answers 01 and 05. | “Our brand appears twice. Our actual model appears once. Four answers mention another option without Runner X. Look at this answer. It talks about width. That gives us something specific to investigate.” |
 | 1:25-2:00 | Open the connected fact table and the website excerpt. | “Our product team has approved the Wide option in EU 42 for Indonesia at 799,000 rupiah. Here is the source and its version. The public page lists sizes and the price. Can you find a word about width?” |
 | 2:00-2:25 | Mark two relevant alternatives. Confirm fit and missing information. | “The marketer checks every requirement. We cannot see why the model chose another shoe. We can see that a customer reading this page would have a hard time answering a simple question.” |
 | 2:25-3:15 | Preview the task, revise the FAQ, approve and create one Jira issue. Open it. | “Our editor gets one precise request. Explain the Wide option beside the size selector. The brief includes the approved fact, where it came from and what to verify. The writer owns the wording. I'll confirm what will be shared and open the issue we just created.” |
 | 3:15-3:45 | Paste the revised excerpt and review it. Show COVERED. | “Now the page explains the option. We can close the information gap without creating another task. The earlier observation is still one out of five. A new test is a separate question.” |
-| 3:45-4:15 | Show Desk Eight with a different question and three imported answers. Change two answers to include Desk Eight and rerun. | “Here is a different product. Change the evidence and the decision changes too. This time no edit is suggested. GEO Discovery helps a marketing team decide when a page deserves work and when to leave it alone.” |
+| 3:45-4:15 | Show Desk Eight with a different question and three imported answers. Change two answers to include Desk Eight and rerun. | “Here is a different product. Change the evidence and the decision changes too. This time no edit is suggested. Viscover helps a marketing team decide when a page deserves work and when to leave it alone.” |
 
 ### Devpost draft
 
@@ -1183,7 +1183,7 @@ Internal recording plan for a verified release. The presenter can leave space fo
 
 **Problem** · Teams can measure AI mentions and still struggle to decide what to change. A product fact may be approved internally but missing from the page that helps a buyer choose.
 
-**Approach** · GEO Discovery connects a buyer question, observed answers, a specific Confluence fact and a reviewer-supplied page excerpt. A marketer checks product fit and the meaning of the public copy. If the evidence supports an edit, they can create one traceable Jira task. The review can also stop unsupported or duplicate edits.
+**Approach** · Viscover connects a buyer question, observed answers, a specific Confluence fact and a reviewer-supplied page excerpt. A marketer checks product fit and the meaning of the public copy. If the evidence supports an edit, they can create one traceable Jira task. The review can also stop unsupported or duplicate edits.
 
 **How it uses Forge** · A Forge project page brings evidence into Jira. Resolvers check project access, read the selected Confluence page with the current user's permissions, recompute the decision and submit a reviewed issue. Forge storage keeps checks separate and prevents duplicate handoffs.
 

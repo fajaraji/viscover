@@ -1,0 +1,17 @@
+# Review-only excerpt. Do not deploy this file as a manifest.
+permissions:
+  scopes:
+    - read:jira-work
+    - read:page:confluence
+    - storage:app
+app:
+  storage:
+    entities:
+      - name: gd02-experiment
+        attributes:
+          revision:
+            type: integer
+          state:
+            type: string
+          owner:
+            type: string

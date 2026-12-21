@@ -1,4 +1,4 @@
-# GEO Discovery — Independent External Technical & Product Review
+# Viscover — Independent External Technical & Product Review
 
 - **Reviewer role:** Independent Principal Software Engineer, Product Architect, and Critical Technical Reviewer
 - **Repository:** `https://github.com/fajaraji/geo-discovery`
@@ -84,7 +84,7 @@ Before a single line of code is written, the following contradictions across the
   2. Unvalidated willingness to manually copy-paste public webpage excerpts and capture dates for every check (rather than automatic URL fetch or browser clipper).
   3. Unvalidated belief that 3–5 AI answers provide enough signal to justify a 3-step human audit.
   4. Unvalidated assumption that product owners will actively keep `validUntil` dates and `PUBLIC_OK` statuses up to date.
-- **Could a simpler solution deliver equivalent value?** For small teams, a Jira ticket template + a Confluence link + a spreadsheet delivers ~50–60% of the benefit with zero engineering. GEO Discovery justifies existing as a Forge app only by delivering **what manual templates cannot**: deterministic brand/model/rival counting with click-to-quote evidence, **live permission- and version-enforced Confluence gating at Jira handoff time** (stopping stale/unapproved claims automatically), duplicate-ticket protection across teammates, and before/after page verification.
+- **Could a simpler solution deliver equivalent value?** For small teams, a Jira ticket template + a Confluence link + a spreadsheet delivers ~50–60% of the benefit with zero engineering. Viscover justifies existing as a Forge app only by delivering **what manual templates cannot**: deterministic brand/model/rival counting with click-to-quote evidence, **live permission- and version-enforced Confluence gating at Jira handoff time** (stopping stale/unapproved claims automatically), duplicate-ticket protection across teammates, and before/after page verification.
 - **Is the proposed demonstration compelling to judges?** **Yes — exceptionally compelling if executed cleanly on real Jira + Confluence.** Codegeist 2026's headline theme is **"Build with context. Ship with confidence."** (`hackathon overview.pdf`, p. 1). Showing the *same* 1/5 Runner X visibility count produce **three different, verifiable outcomes** (`READY` with Indonesian `PUBLIC_OK` -> real Jira issue; `VERIFY_FACT` when flipped to `DRAFT`/Singapore; `COVERED` once page text explains width) followed by an independent second product (`Desk Eight`) directly proves non-hardcoded engineering, real Atlassian context integration, and high-impact business judgment in under 5 minutes.
 
 ### B. Scope and delivery feasibility

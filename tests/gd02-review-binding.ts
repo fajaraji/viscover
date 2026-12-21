@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import { observedWorker } from '../src/backend/gd02/observed-worker.ts';
+import { reviewTransports } from '../src/backend/gd02/review-transport.ts';
+import { candidateWorker } from '../src/backend/gd02/candidate-binding.ts';
+import type { WorkerCommand } from '../src/backend/gd02/worker-endpoint.ts';
+
+const context = { accountId: 'private-account', cloudId: 'private-site' };
+const command: WorkerCommand = { nonce: 'abcdefgh', worker: 'worker-a', action: 'create' };
+const logs: unknown[] = [];
+const first = await observedWorker(async () => ({ applied: true }), context, command, event => logs.push(event));
+assert.equal(first.result.applied, true);
+assert.deepEqual(logs.map(event => (event as { event: string }).event), ['gd02_worker_start', 'gd02_worker_complete']);
+assert.equal((logs[0] as { probeToken: string }).probeToken, first.probeToken);
+assert.equal(JSON.stringify(logs).includes('private-account'), false);
+assert.equal(JSON.stringify(logs).includes('abcdefgh'), false);
+assert.equal((logs[0] as { worker: string }).worker, 'worker-a');
+await assert.rejects(() => observedWorker(async () => ({ applied: true }), context, { ...command, worker: 'leak-private' } as unknown as WorkerCommand, event => logs.push(event)), /INVALID_EXPERIMENT_COMMAND/);
+assert.equal(JSON.stringify(logs).includes('leak-private'), false);
+const errors: unknown[] = [];
+await assert.rejects(() => observedWorker(async () => { throw new Error('private error'); }, context, command, event => errors.push(event)), /GD02_WORKER_FAILED/);
+assert.deepEqual(errors.map(event => (event as { event: string }).event), ['gd02_worker_start', 'gd02_worker_error']);
+assert.equal(JSON.stringify(errors).includes('private error'), false);
+const consentError = new Error('authorization required');
+consentError.name = 'NEEDS_AUTHENTICATION_ERR';
+await assert.rejects(() => observedWorker(async () => { throw consentError; }, context, command, () => {}), error => error === consentError);
+const tokens: string[] = [];
+const requests: string[] = [];
+const [a, b] = reviewTransports(async (key, input) => { requests.push(`${key}:${input.worker}`); return { probeToken: first.probeToken, result: { applied: true } }; }, token => tokens.push(token));
+assert.notEqual(a, b);
+assert.deepEqual(await Promise.all([a(command), b({ ...command, worker: 'worker-b' })]), [{ applied: true }, { applied: true }]);
+assert.equal(requests.length, 2);
+assert.equal(tokens.length, 2);
+const [wrapped] = reviewTransports(async () => ({ body: { probeToken: first.probeToken, result: { applied: false } }, metadata: {} }), () => {});
+assert.deepEqual(await wrapped(command), { applied: false });
+const [bad] = reviewTransports(async () => undefined, () => {});
+await assert.rejects(() => bad(command), /INVALID_WORKER_ENVELOPE/);
+const [badToken] = reviewTransports(async () => ({ probeToken: 'not-a-uuid', result: { applied: true } }), () => {});
+await assert.rejects(() => badToken(command), /INVALID_WORKER_ENVELOPE/);
+const previous = process.env.GD02_EXPERIMENT_ENABLED;
+try { delete process.env.GD02_EXPERIMENT_ENABLED; await assert.rejects(() => candidateWorker(context, command), /EXPERIMENT_DISABLED/); }
+finally { if (previous === undefined) delete process.env.GD02_EXPERIMENT_ENABLED; else process.env.GD02_EXPERIMENT_ENABLED = previous; }
+console.log('GD-02 review-only policy binding, redacted correlation and mocked bridge dispatch passed; no Forge invocations made.');

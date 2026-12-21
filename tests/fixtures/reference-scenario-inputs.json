@@ -1,0 +1,306 @@
+[
+  {
+    "id": "REF-01",
+    "base": "runner-x.json",
+    "expected": "READY",
+    "overrides": {},
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-02",
+    "base": "runner-x.json",
+    "expected": "READY",
+    "overrides": {
+      "batch.answers[4].text": "Runner B offers a wide version. Brand R Runner Y could be worth checking too. Runner X2 is different. https://example.test/Runner-X"
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-03",
+    "base": "runner-x.json",
+    "expected": "READY",
+    "overrides": {
+      "batch.answers[2].text": "Look at Brand R RX-Wide or Runner A for wide feet in EU 42."
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-04",
+    "base": "runner-x.json",
+    "expected": "READY",
+    "overrides": {
+      "batch.answers[1].text": "Runner A is a wide option. Runner A also comes in EU 42. Runner A fits the budget."
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-05",
+    "base": "runner-x.json",
+    "expected": "INVALID_INPUT",
+    "overrides": {
+      "batch.answers[1].text": "Runner A has a wide option in EU 42. Runner B also offers a wide fit under the stated budget."
+    },
+    "status": "reference-only",
+    "controls": {
+      "independentRepeatIds": []
+    }
+  },
+  {
+    "id": "REF-06",
+    "base": "runner-x.json",
+    "expected": "READY",
+    "overrides": {
+      "batch.answers[1].text": "Runner A has a wide option in EU 42. Runner B also offers a wide fit under the stated budget."
+    },
+    "status": "reference-only",
+    "controls": {
+      "independentRepeatIds": [
+        "01",
+        "02"
+      ]
+    }
+  },
+  {
+    "id": "REF-07",
+    "base": "runner-x.json",
+    "expected": "INVALID_INPUT",
+    "overrides": {
+      "batch.answers[1].attemptId": "01"
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-08",
+    "base": "runner-x.json",
+    "expected": "INVALID_INPUT",
+    "overrides": {
+      "batch.question": "Which Runner X shoes for wide feet are under IDR 1,000,000 in Indonesia?"
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-09",
+    "base": "runner-x.json",
+    "expected": "INVALID_INPUT",
+    "overrides": {
+      "product.model.aliases": [
+        "RX Wide",
+        "Shared Name"
+      ],
+      "product.rivals[0].aliases": [
+        "shared-name"
+      ]
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-10",
+    "base": "runner-x.json",
+    "expected": "NEED_MORE",
+    "overrides": {
+      "batch.answers[2].status": "failed",
+      "batch.answers[3].status": "failed",
+      "batch.answers[4].status": "failed"
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-11",
+    "base": "runner-x.json",
+    "expected": "NEED_MORE",
+    "overrides": {
+      "batch.answers[1].text": "",
+      "batch.answers[2].status": "refused",
+      "batch.answers[3].status": "failed",
+      "batch.answers[4].status": "failed"
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-12",
+    "base": "runner-x.json",
+    "expected": "NO_SIGNAL",
+    "overrides": {
+      "batch.answers[3].text": "I would compare Runner X and Runner A for wide sizes in Indonesia.",
+      "batch.answers[4].status": "failed"
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-13",
+    "base": "runner-x.json",
+    "expected": "NO_SIGNAL",
+    "overrides": {
+      "batch.answers[1].text": "Check sizing and fit before buying.",
+      "batch.answers[3].text": "Compare several wide shoes in Indonesia.",
+      "batch.answers[4].text": "Brand R Runner Y could be worth checking."
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-14",
+    "base": "runner-x.json",
+    "expected": "VERIFY_FACT",
+    "overrides": {
+      "source.pageVersion": 4
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-15",
+    "base": "runner-x.json",
+    "expected": "VERIFY_FACT",
+    "overrides": {
+      "source.facts[0].status": "DRAFT"
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-16",
+    "base": "runner-x.json",
+    "expected": "VERIFY_FACT",
+    "overrides": {
+      "source.facts[0].validUntil": "2026-12-16"
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-17",
+    "base": "runner-x.json",
+    "expected": "READY",
+    "overrides": {
+      "source.facts[0].validUntil": "2026-12-17"
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-18",
+    "base": "runner-x.json",
+    "expected": "VERIFY_FACT",
+    "overrides": {
+      "source.facts[0].market": "SG"
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-19",
+    "base": "runner-x.json",
+    "expected": "VERIFY_FACT",
+    "overrides": {
+      "source.facts": []
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-20",
+    "base": "runner-x.json",
+    "expected": "NOT_FIT",
+    "overrides": {
+      "source.facts[0].statement": "Runner X has a Wide option in EU 42 in Indonesia at IDR 1,200,000.",
+      "review.fit": "NO",
+      "review.fitReason": "The price exceeds the stated budget."
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-21",
+    "base": "runner-x.json",
+    "expected": "REVIEW",
+    "overrides": {
+      "review.fit": "UNANSWERED",
+      "review.fitReason": ""
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-22",
+    "base": "runner-x.json",
+    "expected": "REVIEW",
+    "overrides": {
+      "review.relevanceStatus": "INSUFFICIENT",
+      "review.relevantIds": []
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-23",
+    "base": "runner-x.json",
+    "expected": "REVIEW",
+    "overrides": {
+      "snapshot.text": "",
+      "snapshot.capturedAt": null,
+      "review.coverage": "UNANSWERED"
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-24",
+    "base": "runner-x.json",
+    "expected": "REVIEW",
+    "overrides": {
+      "snapshot.text": "The product offers a wide fit.",
+      "review.coverage": "MISSING",
+      "review.coverageReason": ""
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-25",
+    "base": "runner-x.json",
+    "expected": "COVERED",
+    "overrides": {
+      "snapshot.text": "In Indonesia the EU 42 model is offered in an extra-wide fit.",
+      "review.coverage": "PRESENT",
+      "review.coverageReason": "The excerpt expresses equivalent meaning."
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-26",
+    "base": "runner-x.json",
+    "expected": "CONFLICT",
+    "overrides": {
+      "snapshot.text": "Runner X is only available in standard width in Indonesia.",
+      "review.coverage": "CONFLICTING",
+      "review.coverageReason": "The excerpt contradicts the approved statement."
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-27",
+    "base": "runner-x.json",
+    "expected": "CONFLICT",
+    "overrides": {
+      "source.facts[1]": {
+        "productKey": "RX42",
+        "market": "ID",
+        "topic": "Wide fit",
+        "status": "PUBLIC_OK",
+        "validUntil": "2027-12-31",
+        "statement": "Runner X is available only in standard width in Indonesia.",
+        "terms": [
+          "standard"
+        ]
+      }
+    },
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-28",
+    "base": "desk-eight.json",
+    "expected": "COVERED",
+    "overrides": {},
+    "status": "reference-only"
+  },
+  {
+    "id": "REF-29",
+    "base": "desk-eight.json",
+    "expected": "READY",
+    "overrides": {
+      "snapshot.text": "Desk Eight is a rechargeable desk lamp sold in Indonesia at IDR 399,000.",
+      "review.coverage": "MISSING",
+      "review.coverageReason": "The reviewed excerpt omits the charging connector."
+    },
+    "status": "reference-only"
+  }
+]

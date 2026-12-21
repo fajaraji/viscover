@@ -1,0 +1,2 @@
+<!DOCTYPE document [<!ENTITY external SYSTEM "https://example.invalid/private">]>
+<document><h1>Product facts</h1><p>&external;</p></document>

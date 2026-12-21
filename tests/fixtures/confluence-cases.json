@@ -1,0 +1,10 @@
+[
+  {"id":"PARSER-01","description":"Native Product facts table with seven exact headers and two approved rows","expected":"accept","fixture":"confluence-product-facts.xml","source":"PRD.en.md §25"},
+  {"id":"PARSER-02","description":"Missing required column","expected":"actionable error","fixture":"confluence-missing-column.xml","source":"amendment E"},
+  {"id":"PARSER-03","description":"Nested text, entities and status macros","expected":"parse safely","fixture":"confluence-nested-macro.xml","source":"amendment E"},
+  {"id":"PARSER-04","description":"Multiple ambiguous tables","expected":"actionable error","fixture":"confluence-multiple-tables.xml","source":"amendment E"},
+  {"id":"PARSER-05","description":"External entity declaration","expected":"do not resolve or execute","fixture":"confluence-external-entity.xml","source":"amendment E"},
+  {"id":"PARSER-06","description":"Distinct active statements in one matching table","expected":"CONFLICT when both rows are current and active","fixture":"confluence-conflicting-rows.xml","asOf":"2026-12-17","source":"amendments C and E"},
+  {"id":"PARSER-07","description":"Wrong Product facts heading","expected":"actionable error","fixture":"confluence-wrong-heading.xml","source":"PRD.en.md §25"},
+  {"id":"PARSER-08","description":"Impossible UTC validity date","expected":"actionable error","fixture":"confluence-invalid-date.xml","source":"amendment E"}
+]
